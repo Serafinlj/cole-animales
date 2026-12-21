@@ -178,7 +178,7 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 .tile .sym{font-size:clamp(46px,6vw,66px);font-weight:800;width:120px;margin:0;text-align:center;flex:none;line-height:1;letter-spacing:-.02em}
 .gwrap{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:14px;max-width:900px;margin:0 auto;align-items:stretch}
 .gwrap .game{max-width:none;margin:0}
-.pad5{position:relative;background:linear-gradient(#14214a,#3a5ba0 70%,#7fb2ff);border-radius:28px;min-height:320px;box-shadow:0 8px 0 #0002}
+.pad5{position:relative;margin-top:clamp(40px,9vh,90px);background:linear-gradient(#14214a,#3a5ba0 70%,#7fb2ff);border-radius:28px;min-height:320px;box-shadow:0 8px 0 #0002}
 .sky5{position:absolute;inset:14px 0 118px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
 .sky5 i{font-style:normal;font-size:24px;color:#ffffff38;line-height:1;transition:color .4s,transform .4s}
 .sky5 i.on{color:#ffd23f;transform:scale(1.25)}
@@ -326,7 +326,7 @@ function playClips(i,parts,done){if(CFG.vs==='ipad'||!MAN)return 0;const seq=[];
  const ac=actx();if(!ac||ac.state!=='running')return 0;stopAudio();
  const g=ac.createGain();g.gain.value=CFG.vol;g.connect(ac.destination);
  let t=ac.currentTime+.04;const rate=CFG.rate;
- seq.forEach(([k,[st,du]],j)=>{const src=ac.createBufferSource();src.buffer=BUF[k];src.playbackRate.value=rate;src.connect(g);src.start(t,st,du);t+=du/rate+.06;if(j===seq.length-1)src.onended=done;PLAY.push(src)});
+ seq.forEach(([k,[st,du]],j)=>{const src=ac.createBufferSource();src.buffer=BUF[k];src.playbackRate.value=rate;src.connect(g);src.start(t,st,du);t+=du/rate+.18;if(j===seq.length-1)src.onended=done;PLAY.push(src)});
  return (t-ac.currentTime)*1000}
 let tok=0,sayT;
 const setGuide=i=>{if(gch.dataset.i!==String(i)){gch.dataset.i=i;gch.innerHTML=svg(CH[i].k)}};
@@ -742,9 +742,9 @@ V.speak=a=>{const l=a.l,c=a.c,G=LANG[l],its=items(l,c);ttl('¡A hablar! · '+G.s
 
 /* ---- juegos ---- */
 function end(gi,v,a){S._g=(+S._g||0)+1;save();count();party();
- app.innerHTML=`<section class="end"><div class="ch">${svg(CH[gi].k)}</div><h2>¡El cohete ha despegado!</h2><p class="note">Has ganado una estrella ★</p><div class="row"><button class="big" id="ag">Otra vez</button><button class="btn" id="mn">Menú</button></div></section>`;
+ app.innerHTML=`<section class="end"><div class="ch">${svg(CH[gi].k)}</div><h2>¡Enhorabuena!<br>¡Lo has conseguido!</h2><p class="note">Has ganado una estrella ★</p><div class="row"><button class="big" id="ag">¡Otra vez!</button><button class="btn" id="mn">Menú</button></div></section>`;
  $('#ag').onclick=()=>go(v,a);$('#mn').onclick=()=>go('menu');
- say(gi,'¡El cohete ha despegado! Has ganado una estrella. ¿Jugamos otra vez?');
+ say(gi,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');
 }
 const RK=`<svg viewBox="0 0 40 84" aria-hidden="true"><g class="fl"><path d="M13 62Q20 88 27 62Z" fill="#ff9f1c"/><path d="M16.5 62Q20 78 23.5 62Z" fill="#ffd23f"/></g><path d="M9 48L1 66L12 61ZM31 48L39 66L28 61Z" fill="#e63946"/><path d="M20 2C32 14 32 40 30 62H10C8 40 8 14 20 2Z" fill="#fff" stroke="#c9c2dc" stroke-width="1.5"/><path d="M20 2C26 8 28.6 14 29.6 20H10.4C11.4 14 14 8 20 2Z" fill="#e63946"/><circle cx="20" cy="33" r="6.5" fill="#7cc8ff" stroke="#24344f" stroke-width="2.4"/><path d="M15 62h10v4H15z" fill="#8a91a8"/></svg>`;
 const rocket=r=>`<div class="pad5" aria-label="Cohete: ${r} de 5"><div class="sky5">${[5,4,3,2,1].map(k=>`<i class="${r>=k?'on':''}">★</i>`).join('')}</div><div class="rkt" style="--p:${Math.min(r,4)*.14}">${RK}</div><div class="base5"></div></div>`;
@@ -808,7 +808,7 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  CH.forEach((c,i)=>add(i,c.hi));
  add(4,'¡Hola! Soy Mina. ¿Qué quieres aprender hoy?');Object.values(HUB).forEach(H=>add(H.gi,H.say));
  add(0,'Toca una letra para conocerla y escribirla.');add(2,'Toca un número para contarlo y escribirlo.');add(0,'Así hablo ahora.');
- [0,1,2,3,5].forEach(g=>{PRAISE.forEach(p=>add(g,p));add(g,'¡El cohete ha despegado! Has ganado una estrella. ¿Jugamos otra vez?');add(g,'¡Tres, dos, uno! ¡Despegue!')});
+ [0,1,2,3,5].forEach(g=>{PRAISE.forEach(p=>add(g,p));add(g,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');add(g,'¡Tres, dos, uno! ¡Despegue!')});
  L.forEach((x,i)=>{add(0,`La ${like(i)}.`);add(0,`La ${x[2]}.`);add(0,x[3]);
   add(0,`¿Dónde está la ${x[2]}?`);add(0,`Esa es la ${x[2]}. ¡Prueba otra vez!`);
   ['',' pequeña'].forEach(p=>{add(0,`Escribe la ${x[2]}${p}.`);add(0,`¡Has escrito la ${x[2]}${p}!`)})});
