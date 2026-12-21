@@ -203,6 +203,10 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 @keyframes pulse{0%{box-shadow:0 0 0 0 #e6394699}100%{box-shadow:0 0 0 22px #e6394600}}
 .fc.sp{grid-template-columns:minmax(0,1fr);text-align:center}
 .fc.sp .fw{font-size:clamp(90px,16vw,160px)}
+.arw{width:64px;height:64px;min-height:64px;padding:0;border-radius:50%;display:inline-grid;place-items:center}
+.arw svg{width:34px;height:34px}
+.arw.nxt{background:#2bb24c;color:#fff;box-shadow:0 5px 0 #1d7f35;width:76px;height:76px}
+.arw.nxt svg{width:42px;height:42px}
 .end{text-align:center;padding-top:2vh}
 .end .ch{width:190px;height:240px;margin:0 auto}
 .end h2{font-size:clamp(38px,6vw,64px);color:var(--ink);margin:8px 0 4px;line-height:1.05}
@@ -261,21 +265,21 @@ const CH=[
  {n:'Lía',full:'Lía la Leona',k:'lion',c:'#e9850c',bg:'#ffe08a',m:0,p:1.05,r:.95,hi:'¡Hola! Soy Lía la Leona. Conmigo aprendes las letras.'},
  {n:'Pablo',full:'Pablo el Pingüino',k:'pen',c:'#1b9aaa',bg:'#bde8ff',m:1,p:1.2,r:1,hi:'¡Hola! Soy Pablo el Pingüino. Conmigo aprendes inglés.'},
  {n:'Bruno',full:'Bruno el Oso',k:'bear',c:'#2d9d78',bg:'#c9f2d6',m:1,p:.85,r:.9,hi:'Hola, soy Bruno el Oso. Conmigo aprendes los números.'},
- {n:'Coco',full:'Coco el Conejo',k:'rab',c:'#e08a00',bg:'#fff3b0',m:1,p:1.15,r:1.05,hi:'¡Hola! Soy Coco el Conejo. Conmigo aprendes valenciano.'},
- {n:'Mina',full:'Mina la Gatita',k:'cat',c:'#d63384',bg:'#ffd1e6',m:0,p:1.25,r:.95,hi:'¡Miau! Soy Mina la Gatita. Yo te acompaño por todo el cole.'},
+ {n:'Coco',full:'Coco el Conejo',k:'rab',c:'#e08a00',bg:'#fff3b0',m:1,p:1.15,r:1.05,hi:'¡Hola! Soy Coco el Conejo. Yo te acompaño por todo el cole.'},
+ {n:'Mina',full:'Mina la Gatita',k:'cat',c:'#d63384',bg:'#ffd1e6',m:0,p:1.25,r:.95,hi:'¡Miau! Soy Mina la Gatita. Conmigo aprendes valenciano.'},
  {n:'Rosi',full:'Rosi la Rana',k:'frog',c:'#3f9e3e',bg:'#d8f5c2',m:0,p:1.12,r:1.05,hi:'¡Croac! Soy Rosi la Rana. Conmigo aprendes matemáticas.'}
 ];
 const TL=[
  {i:0,t:'Letras',s:'Aprender, escribir y buscar',v:'letters'},
  {i:2,t:'Números',s:'Aprender, escribir y contar',v:'numbers'},
  {i:5,t:'Matemáticas',s:'Sumar y restar',v:'mates'},
- {i:1,i2:3,t:'Idiomas',s:'Inglés y valenciano',v:'idiomas',bg:'#dcd6ff'}
+ {i:1,i2:4,t:'Idiomas',s:'Inglés y valenciano',v:'idiomas',bg:'#dcd6ff'}
 ];
 const HUB={
  letters:{t:'Letras',gi:0,say:'¿Qué hacemos con las letras? Aprender, escribir o buscar.',c:[{t:'Aprender',s:'Las letras y sus dibujos',sym:'Aa',v:'lgrid'},{t:'Escribir',s:'Con el dedo, paso a paso',sym:'✎',v:'trace',a:{t:'L',i:0}},{t:'¿Dónde está?',s:'Busca la letra',sym:'?',v:'find'}]},
  numbers:{t:'Números',gi:2,say:'¿Qué hacemos con los números? Aprender, escribir o contar.',c:[{t:'Aprender',s:'Del cero al diez',sym:'123',v:'ngrid'},{t:'Escribir',s:'Con el dedo, paso a paso',sym:'✎',v:'trace',a:{t:'N',i:1}},{t:'¡A contar!',s:'¿Cuántos hay?',sym:'●●●',v:'count'}]},
  mates:{t:'Matemáticas',gi:5,say:'¿Sumamos o restamos?',c:[{t:'Sumar',s:'Juntar y contar',sym:'+',v:'sum'},{t:'Restar',s:'Quitar y contar',sym:'−',v:'rest'}]},
- idiomas:{t:'Idiomas',gi:4,say:'¿Qué idioma quieres aprender? Inglés o valenciano.',c:[{t:'Inglés',s:'English, con Pablo',ch:1,v:'lang',a:{l:'en'}},{t:'Valenciano',s:'Valencià, con Coco',ch:3,v:'lang',a:{l:'va'}}]}
+ idiomas:{t:'Idiomas',gi:3,say:'¿Qué idioma quieres aprender? Inglés o valenciano.',c:[{t:'Inglés',s:'English, con Pablo',ch:1,v:'lang',a:{l:'en'}},{t:'Valenciano',s:'Valencià, con Mina',ch:4,v:'lang',a:{l:'va'}}]}
 };
 
 /* ---- ajustes y estrellas (se guardan en este iPad) ---- */
@@ -403,7 +407,7 @@ ${CH.map((c,i)=>`<div class="vrow2"><div class="ch">${svg(c.k)}</div><div><b>${c
 <h3>Idiomas</h3>
 ${['en','va'].map(l=>{const vs=langVoices(l);return `<div class="vrow2"><div class="ch">${svg(CH[LANG[l].gi].k)}</div><div><b>Voz para ${LANG[l].name.toLowerCase()}</b>${CFG.vs==='app'?'<p class="small">Voz propia</p>':vs.length?`<select id="vl-${l}" aria-label="Voz para ${LANG[l].name}"><option value="">Automática</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}"${CFG.vl[l]===v.voiceURI?' selected':''}>${esc(lab(v))}</option>`).join('')}</select>`:`<p class="small">${noVoice(l)}</p>`}</div><button class="mini" data-pl="${l}">Probar</button></div>`}).join('')}
 <h3>Escribir con el dedo</h3>
-<div class="orow"><span>Ayuda</span>${seg('help',[['full','Números y flechas'],['dots','Solo el inicio']])}</div>
+<div class="orow"><span>Ayuda</span>${seg('help',[['full','Colores y flechas'],['dots','Solo el inicio']])}</div>
 <div class="orow"><span>Dificultad</span>${seg('level',[['facil','Fácil'],['normal','Normal']])}</div>
 ${chk('demo','Enseñar cómo se hace al empezar')}${chk('low','Empezar en minúsculas')}
 <h3>Celebraciones</h3>${chk('party','Confeti al acertar')}${chk('clap','Música cuando despega el cohete')}
@@ -435,7 +439,7 @@ Object.keys(HUB).forEach(k=>V[k]=hub(k));
 V.menu=()=>{ttl('¿Qué hacemos hoy?');
  app.innerHTML=`<section class="menu m4">${TL.map((t,j)=>`<button class="tile" data-j="${j}" style="background:${t.bg||CH[t.i].bg}"><div class="ch${t.i2!=null?' two':''}">${svg(CH[t.i].k)}${t.i2!=null?svg(CH[t.i2].k):''}</div><div><b>${t.t}</b><span>${t.s}<br>con ${t.i2!=null?CH[t.i].n+' y '+CH[t.i2].n:CH[t.i].full}</span></div></button>`).join('')}</section>`;
  on('.tile',b=>{const t=TL[+b.dataset.j];go(t.v,t.a)});
- say(4,'¡Hola! Soy Mina. ¿Qué quieres aprender hoy?');
+ say(3,'¡Hola! Soy Coco. ¿Qué quieres aprender hoy?');
 };
 V.lgrid=()=>{ttl('Las letras');
  app.innerHTML=`<section class="grid">${L.map((l,i)=>`<button class="cell ${S['l'+l[0]]?'done':''}" data-i="${i}" style="background:${PAL[i%8]}" aria-label="${l[2]}">${l[0]}<small>${l[1]}</small></button>`).join('')}</section>`;
@@ -444,7 +448,7 @@ V.lgrid=()=>{ttl('Las letras');
 };
 V.letter=i=>{i=+i||0;const [U,lo,nm,w,e]=L[i],c=PAL[i%8],k=w.toLowerCase().indexOf(lo);ttl('La '+nm);
  const hw=w.slice(0,k)+'<em>'+w[k]+'</em>'+w.slice(k+1);
- app.innerHTML=`<section class="card" style="--c:${c}"><button class="glyph" id="gl">${U}<i>${lo}</i></button><div class="pic"><button class="emo" id="em" aria-label="${w}">${e}</button><div class="word">${hw}</div></div><div class="row"><button class="btn" id="pv" aria-label="Anterior">◀</button><button class="btn" id="hr">Oír</button><button class="btn c" id="wr">Escribir</button><button class="btn" id="nx" aria-label="Siguiente">▶</button></div></section>`;
+ app.innerHTML=`<section class="card" style="--c:${c}"><button class="glyph" id="gl">${U}<i>${lo}</i></button><div class="pic"><button class="emo" id="em" aria-label="${w}">${e}</button><div class="word">${hw}</div></div><div class="row"><button class="btn arw" id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="hr">Oír</button><button class="btn c" id="wr">Escribir</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
  const talk=()=>say(0,`La ${like(i)}.`);
  $('#gl').onclick=()=>say(0,`La ${nm}.`);$('#em').onclick=()=>say(0,w);$('#hr').onclick=talk;
  $('#pv').onclick=()=>go('letter',(i+L.length-1)%L.length);$('#nx').onclick=()=>go('letter',(i+1)%L.length);
@@ -457,7 +461,7 @@ V.ngrid=()=>{ttl('Los números');
  say(2,'Toca un número para contarlo y escribirlo.');
 };
 V.number=i=>{i=+i||0;const [n,w,e]=N[i],c=PAL[(i+3)%8];ttl('El '+w);let cnt=0;
- app.innerHTML=`<section class="card" style="--c:${c}"><button class="glyph" id="gl">${n}</button><div class="pic"><div class="word"><em>${cap(w)}</em></div>${n?`<div class="items">${Array.from({length:n},()=>`<button>${e}</button>`).join('')}</div><p class="hint">Toca cada dibujo y cuenta</p>`:`<span class="emo">${e}</span><p class="hint">La cesta está vacía: no hay ninguno.</p>`}</div><div class="row"><button class="btn" id="pv" aria-label="Anterior">◀</button><button class="btn" id="hr">Oír</button><button class="btn c" id="wr">Escribir</button><button class="btn" id="nx" aria-label="Siguiente">▶</button></div></section>`;
+ app.innerHTML=`<section class="card" style="--c:${c}"><button class="glyph" id="gl">${n}</button><div class="pic"><div class="word"><em>${cap(w)}</em></div>${n?`<div class="items">${Array.from({length:n},()=>`<button>${e}</button>`).join('')}</div><p class="hint">Toca cada dibujo y cuenta</p>`:`<span class="emo">${e}</span><p class="hint">La cesta está vacía: no hay ninguno.</p>`}</div><div class="row"><button class="btn arw" id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="hr">Oír</button><button class="btn c" id="wr">Escribir</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
  const talk=()=>say(2,n?`El ${w}. ¡Cuenta conmigo!`:'El cero. Cero es cuando no hay nada.');
  $('#gl').onclick=()=>say(2,`El ${w}.`);$('#hr').onclick=talk;
  $('#pv').onclick=()=>go('number',(i+N.length-1)%N.length);$('#nx').onclick=()=>go('number',(i+1)%N.length);
@@ -537,6 +541,8 @@ z:'M22 40 L78 40 L22 100 L78 100',
 '10':'M15 25 L35 0 L35 100|A75 50 25 50 -90 -450'
 };
 const GC={};
+// cada trazo tiene su color: verde, azul, naranja, morado y rosa
+const DOT=[['#1fa463','verde'],['#2f7fe0','azul'],['#ff8c1a','naranja'],['#8338ec','morado'],['#e0457b','rosa']];
 function parseG(def){return def.split('|').map(s=>{const t=s.replace(/([MLAQ])/g,' $1 ').trim().split(/[\s,]+/);const p=[];let i=0;
  while(i<t.length){const c=t[i++];
   if(c==='M'||c==='L')p.push([+t[i++],+t[i++]]);
@@ -557,13 +563,13 @@ V.trace=a=>{a=Object.assign({t:'L',i:0,low:CFG.low},a||{});state.a=a;
  const glyph=x=>isL?(a.low?x[1]:x[0]):String(x[0]);
  const ch=glyph(list[a.i]),key=(isL?'wL':'wN');
  ttl(isL?'A escribir letras':'A escribir números');
- app.innerHTML=`<section class="trace"><div class="strip">${list.map((x,j)=>`<button data-j="${j}" class="${S[key+glyph(x)]?'done':''}" style="background:${j===a.i?'#2a1f3d':PAL[j%8]}" aria-label="${isL?x[2]:x[1]}">${glyph(x)}</button>`).join('')}</div><div class="pad"><canvas id="cg"></canvas><canvas id="cd" aria-label="Zona para escribir"></canvas></div><div class="row">${isL?`<button class="btn" id="cs">${a.low?'ABC':'abc'}</button>`:''}<button class="btn c" id="dm" style="--c:${c}">Ver cómo</button><button class="btn" id="cl">Borrar</button><button class="btn" id="nx">Siguiente ▶</button></div></section>`;
+ app.innerHTML=`<section class="trace"><div class="strip">${list.map((x,j)=>`<button data-j="${j}" class="${S[key+glyph(x)]?'done':''}" style="background:${j===a.i?'#2a1f3d':PAL[j%8]}" aria-label="${isL?x[2]:x[1]}">${glyph(x)}</button>`).join('')}</div><div class="pad"><canvas id="cg"></canvas><canvas id="cd" aria-label="Zona para escribir"></canvas></div><div class="row">${isL?`<button class="btn" id="cs">${a.low?'ABC':'abc'}</button>`:''}<button class="btn c" id="dm" style="--c:${c}">Ver cómo</button><button class="btn" id="cl">Borrar</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
  on('.strip button',b=>go('trace',{...a,i:+b.dataset.j}));
  if(isL)$('#cs').onclick=()=>go('trace',{...a,low:!a.low});
  $('#nx').onclick=()=>go('trace',{...a,i:(a.i+1)%list.length});
  const sel=app.querySelector(`.strip [data-j="${a.i}"]`);try{sel.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
  const nm=isL?`la ${L[a.i][2]}${a.low?' pequeña':''}`:`el ${N[a.i][1]}`;
- say(gi,`Escribe ${nm}. ${CFG.help==='full'?'Empieza en el número uno y sigue las flechas.':'Empieza en el punto verde.'}`);
+ say(gi,`Escribe ${nm}. ${CFG.help==='full'?'Empieza en el punto verde y sigue la flecha.':'Empieza en el punto verde.'}`);
  const n0=nav;requestAnimationFrame(()=>{if(n0===nav)tracer(ch,c,gi,key+ch,nm)});
 };
 function tracer(ch,col,gi,key,nm){
@@ -585,12 +591,12 @@ function tracer(ch,col,gi,key,nm){
   gx.strokeStyle='#ece5f6';gx.lineWidth=TW;ST.forEach(p=>{path(gx,p);gx.stroke()});
   gx.setLineDash([TW*.12,TW*.2]);gx.strokeStyle='#b9aed3';gx.lineWidth=Math.max(2,TW*.06);ST.forEach(p=>{if(p.length>1){path(gx,p);gx.stroke()}});gx.setLineDash([]);
   for(let i=ST.length-1;i>=cur;i--){const now=i===cur;if(CFG.help!=='full'&&!now)continue;
-   const p=ST[i],cl=now?'#1fa463':'#b3a8cc';
+   const p=ST[i],cl=DOT[i%DOT.length][0];gx.globalAlpha=now?1:.45;
    if(p.length>6&&CFG.help==='full'){const j=Math.min(p.length-1,Math.max(4,Math.round(p.length*.32))),A=p[j],B=p[j-3],an=Math.atan2(A[1]-B[1],A[0]-B[0]),r=TW*.36;
     gx.fillStyle=cl;gx.beginPath();gx.moveTo(A[0]+Math.cos(an)*r,A[1]+Math.sin(an)*r);gx.lineTo(A[0]+Math.cos(an+2.4)*r,A[1]+Math.sin(an+2.4)*r);gx.lineTo(A[0]+Math.cos(an-2.4)*r,A[1]+Math.sin(an-2.4)*r);gx.closePath();gx.fill()}
    const s=p[0],R=now?TW*.5:TW*.4;gx.fillStyle=cl;gx.beginPath();gx.arc(s[0],s[1],R,0,7);gx.fill();
    if(now){gx.strokeStyle='#fff';gx.lineWidth=TW*.07;gx.stroke()}
-   if(CFG.help==='full'){gx.fillStyle='#fff';gx.font=`800 ${R*1.25}px "Baloo 2",ui-rounded,sans-serif`;gx.textAlign='center';gx.textBaseline='middle';gx.fillText(String(i+1),s[0],s[1]+R*.08)}
+   gx.globalAlpha=1;
   }};
  const redrawD=()=>{dx.clearRect(0,0,W,H);dx.lineCap=dx.lineJoin='round';dx.strokeStyle=col;dx.lineWidth=TW*.62;for(let i=0;i<cur;i++){path(dx,ST[i]);dx.stroke()}};
  const stopDemo=()=>{if(raf){cancelAnimationFrame(raf);raf=0;redrawD()}};
@@ -608,8 +614,8 @@ function tracer(ch,col,gi,key,nm){
  const pt=e=>{const r=d.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
  const ok=()=>{cur++;redrawD();drawGuide();
   if(cur>=ST.length){fin=true;star(key);party();say(gi,`${praise()} ¡Has escrito ${nm}!`);const b=[...app.querySelectorAll('.strip button')].find(x=>x.textContent===ch);if(b)b.classList.add('done')}
-  else say(gi,CFG.help==='full'?`¡Bien! Ahora el número ${cur+1}.`:'¡Bien! Ahora desde el punto verde.')};
- const MSG={start:()=>`Empieza en el punto verde${CFG.help==='full'?`, el número ${cur+1}`:''}.`,rev:()=>'¡Casi! Hazlo en el otro sentido: sigue la flecha.',cov:()=>'¡Casi! Llega hasta el final del camino sin levantar el dedo.',out:()=>'¡Casi! Intenta no salirte del camino.',dot:()=>'Ahora toca el punto verde para hacer el puntito.'};
+  else say(gi,`¡Bien! Ahora el punto ${DOT[cur%DOT.length][1]}.`)};
+ const MSG={start:()=>`Empieza en el punto ${DOT[cur%DOT.length][1]}.`,rev:()=>'¡Casi! Hazlo en el otro sentido: sigue la flecha.',cov:()=>'¡Casi! Llega hasta el final del camino sin levantar el dedo.',out:()=>'¡Casi! Intenta no salirte del camino.',dot:()=>`Ahora toca el punto ${DOT[cur%DOT.length][1]} para hacer el puntito.`};
  const no=r=>{say(gi,MSG[r]());setTimeout(()=>{if(!ink&&!raf)redrawD()},300)};
  const follow=(U,T,tol)=>{const look=Math.ceil(tol*2.5/SP);let j=0;for(const p of U){let bd=1e9,bk=j;for(let k=j;k<=Math.min(T.length-1,j+look);k++){const dd=dist(p,T[k]);if(dd<bd){bd=dd;bk=k}}if(bd<tol)j=Math.max(j,bk)}return j/Math.max(1,T.length-1)};
  const judge=u=>{if(cur>=ST.length)return;const T=ST[cur],tol=TW*lv.t,U=rs(u,2*dpr);
@@ -635,7 +641,7 @@ function tracer(ch,col,gi,key,nm){
 /* ---- idiomas: inglés y valenciano ---- */
 const LANG={
  en:{name:'Inglés',self:'English',gi:1,bg:'#d7e3ff',hi:[['¡Hola! Vamos a aprender inglés.','es'],['Hello!','en']],test:[['Hello! How are you?','en']]},
- va:{name:'Valenciano',self:'Valencià',gi:3,bg:'#ffe3c2',hi:[['¡Hola! Vamos a aprender valenciano.','es'],['Bon dia!','va']],test:[['Bon dia! Com estàs?','va']]}
+ va:{name:'Valenciano',self:'Valencià',gi:4,bg:'#ffe3c2',hi:[['¡Hola! Vamos a aprender valenciano.','es'],['Bon dia!','va']],test:[['Bon dia! Com estàs?','va']]}
 };
 const noVoice=l=>l==='va'?'Este iPad no tiene voz en valenciano (catalán). Descarga Montserrat o Jordi en Ajustes del iPad › Accesibilidad › Contenido leído › Voces › Catalán.':'Este iPad no tiene voz en inglés. Descarga una en Ajustes del iPad › Accesibilidad › Contenido leído › Voces › Inglés.';
 const ABC_EN=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Egg','🥚'],['F','Fish','🐟'],['G','Grapes','🍇'],['H','House','🏠'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nose','👃'],['O','Orange','🍊'],['P','Pig','🐷'],['Q','Queen','👑'],['R','Rabbit','🐰'],['S','Sun','☀️'],['T','Tree','🌳'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Water','💧'],['X','Box','📦'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']];
@@ -660,7 +666,7 @@ function items(l,c){const k=l+c;if(IC[k])return IC[k];let r;
  else if(c==='num')r=NUM_L[l].map((w,n)=>({id:String(n),thumb:String(n),pic:n?`<span class="nd">${'●'.repeat(n)}</span>`:'🧺',big:String(n),sub:esc(w),es:N[n][1],ask:w,opt:String(n)}));
  else r=WL[c].map(([es,en,va,x],j)=>{const w=l==='en'?en:va,pic=c==='col'?sw(x):c==='day'?sw(PAL[j%8],j+1):x;
   return {id:es,pic,big:w,es,ask:w,opt:(c==='day'||c==='mon'||c==='wor')?`<span class="op2">${pic}</span><span class="txt">${esc(es)}</span>`:pic}});
- r.forEach(x=>{x.key=`x${l}:${c}:${x.id}`;if(!x.intro)x.intro=[[`${cap(x.es)}, se dice`,'es'],[x.ask,l]]});
+ r.forEach(x=>{x.key=`x${l}:${c}:${x.id}`;if(!x.intro)x.intro=[[`${cap(x.es)}, en ${LANG[l].name.toLowerCase()}, se dice:`,'es'],[x.ask,l]]});
  return IC[k]=r}
 const langTotal=l=>CATS.reduce((a,c)=>a+items(l,c.id).length,0);
 V.lang=a=>{const l=a&&a.l==='va'?'va':'en',G=LANG[l];ttl(G.name);
@@ -673,7 +679,7 @@ V.cat=a=>{const l=a.l,c=a.c,G=LANG[l],its=items(l,c),C=CATS.find(x=>x.id===c),i=
  ttl(`${C.es} · ${G.self}`);
  app.innerHTML=`<section class="lc"><div class="strip">${its.map((x,j)=>`<button data-j="${j}" class="${S[x.key]?'done':''}${j===i?' cur':''}" aria-label="${esc(x.es||x.id)}">${x.thumb||x.pic}</button>`).join('')}</div>
 <div class="fc" style="--c:${PAL[i%8]}"><button class="fpic" id="fp" aria-label="Oír">${it.pic}</button><div><div class="fw">${esc(it.big)}</div>${it.sub&&c!=='abc'?`<div class="fsub">${it.sub}</div>`:''}${c==='abc'?`<div class="fsub">${it.sub}</div>`:''}${it.es?`<button class="fes" id="fe">En español: <b>${esc(it.es)}</b></button>`:''}</div></div>
-<div class="row"><button class="btn" id="pv" aria-label="Anterior">◀</button><button class="btn" id="hr">Oír</button><button class="btn" id="nx" aria-label="Siguiente">▶</button><button class="btn c" id="qz" style="--c:#ff5a5f">¡A jugar!</button>${canTalk()?`<button class="btn c" id="sk" style="--c:#8338ec">¡A hablar!</button>${micBtn()}`:''}</div><p class="fn">${i+1} de ${its.length}</p></section>`;
+<div class="row"><button class="btn arw" id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="hr">Oír</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn c" id="qz" style="--c:#ff5a5f">¡A jugar!</button>${canTalk()?`<button class="btn c" id="sk" style="--c:#8338ec">¡A hablar!</button>${micBtn()}`:''}</div><p class="fn">${i+1} de ${its.length}</p></section>`;
  on('.strip button',b=>go('cat',{l,c,i:+b.dataset.j}));
  try{app.querySelector('.strip .cur').scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
  $('#fp').onclick=()=>say(G.gi,[[it.ask,l]]);$('#hr').onclick=()=>say(G.gi,it.intro);
@@ -817,7 +823,7 @@ V.rest=()=>{ttl('Restar');let r=0;
 /* ---- lista de todas las frases que dicen los animales (para grabar las voces) ---- */
 window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  CH.forEach((c,i)=>add(i,c.hi));
- add(4,'¡Hola! Soy Mina. ¿Qué quieres aprender hoy?');Object.values(HUB).forEach(H=>add(H.gi,H.say));
+ add(3,'¡Hola! Soy Coco. ¿Qué quieres aprender hoy?');Object.values(HUB).forEach(H=>add(H.gi,H.say));
  add(0,'Toca una letra para conocerla y escribirla.');add(2,'Toca un número para contarlo y escribirlo.');add(0,'Así hablo ahora.');
  [0,1,2,3,5].forEach(g=>{PRAISE.forEach(p=>add(g,p));add(g,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');add(g,'¡Tres, dos, uno! ¡Despegue!')});
  L.forEach((x,i)=>{add(0,`La ${like(i)}.`);add(0,`La ${x[2]}.`);add(0,x[3]);
@@ -825,17 +831,17 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
   ['',' pequeña'].forEach(p=>{add(0,`Escribe la ${x[2]}${p}.`);add(0,`¡Has escrito la ${x[2]}${p}!`)})});
  N.forEach(([n,w])=>{add(2,`El ${w}. ¡Cuenta conmigo!`);if(n)add(2,`${cap(w)}. ¡Muy bien! Hay ${w}.`);add(2,`Escribe el ${w}.`);add(2,`¡Has escrito el ${w}!`);add(2,cap(w));add(5,cap(w));add(2,`Hay ${w}.`)});
  add(2,'El cero. Cero es cuando no hay nada.');
- [0,2].forEach(g=>{['Empieza en el número uno y sigue las flechas.','Empieza en el punto verde.','¡Bien! Ahora desde el punto verde.','¡Casi! Hazlo en el otro sentido: sigue la flecha.','¡Casi! Llega hasta el final del camino sin levantar el dedo.','¡Casi! Intenta no salirte del camino.','Ahora toca el punto verde para hacer el puntito.','Otra vez desde el principio.','Mira cómo se hace.'].forEach(t=>add(g,t));
-  for(let k=1;k<=6;k++){add(g,`¡Bien! Ahora el número ${k}.`);add(g,`Empieza en el punto verde, el número ${k}.`)}});
+ [0,2].forEach(g=>{['Empieza en el punto verde y sigue la flecha.','Empieza en el punto verde.','¡Casi! Hazlo en el otro sentido: sigue la flecha.','¡Casi! Llega hasta el final del camino sin levantar el dedo.','¡Casi! Intenta no salirte del camino.','Ahora toca el punto verde para hacer el puntito.','Otra vez desde el principio.','Mira cómo se hace.'].forEach(t=>add(g,t));
+  DOT.forEach(([,c])=>{add(g,`¡Bien! Ahora el punto ${c}.`);add(g,`Empieza en el punto ${c}.`);add(g,`Ahora toca el punto ${c} para hacer el puntito.`)})});
  add(2,'¿Cuántos hay? Toca cada dibujo y cuenta conmigo.');add(2,'¡Casi! Vuelve a contar despacito.');
  for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){add(5,`¿Cuánto es ${num(a)} más ${num(b)}? Cuenta todos los dibujos juntos.`);add(5,`${cap(num(a))} más ${num(b)} son ${num(a+b)}.`)}
  add(5,'¡Casi! Toca cada dibujo y cuéntalos todos.');
  for(let a=2;a<=10;a++)for(let b=1;b<=Math.min(a-1,5);b++){const r=a-b;add(5,`Había ${num(a)}. Quitamos ${num(b)}. ¿Cuántos quedan? Cuenta los que no están tachados.`);add(5,`${cap(num(a))} menos ${num(b)} ${r===1?'es':'son'} ${num(r)}.`)}
  add(5,'¡Casi! Cuenta solo los que no están tachados.');
- [1,2,3,5].forEach(g=>{add(g,'Necesito permiso para usar el micrófono.');add(g,'No te he oído. Toca el micrófono y habla.')});
+ [1,2,4,5].forEach(g=>{add(g,'Necesito permiso para usar el micrófono.');add(g,'No te he oído. Toca el micrófono y habla.')});
  [2,5].forEach(g=>N.forEach(([n,w])=>add(g,`He oído ${w}. ¡Prueba otra vez!`)));
- [1,3].forEach(g=>{['¡Muy bien dicho!','¡Casi! Escucha:','Prueba otra vez.','¡Buen intento! Se dice','¡Repítelo!','¿Qué letra es?','Se dice'].forEach(t=>add(g,t))});
- add(1,'¿Cómo se dice en inglés?');add(3,'¿Cómo se dice en valenciano?');
+ [1,4].forEach(g=>{['¡Muy bien dicho!','¡Casi! Escucha:','Prueba otra vez.','¡Buen intento! Se dice','¡Repítelo!','¿Qué letra es?','Se dice'].forEach(t=>add(g,t))});
+ add(1,'¿Cómo se dice en inglés?');add(4,'¿Cómo se dice en valenciano?');
  ['en','va'].forEach(l=>{const G=LANG[l],g=G.gi;G.hi.concat(G.test).forEach(([t,lg])=>add(g,t,lg));add(g,'Elige un tema.');add(g,'Busca:');add(g,'Eso es');add(g,'¡Prueba otra vez!');
   CATS.forEach(c=>items(l,c.id).forEach(it=>{it.intro.forEach(([t,lg])=>add(g,t,lg));add(g,it.ask,l);if(it.es){add(g,it.es);add(g,`es ${it.es}.`)}}))});
  const seen=new Set(),out=[];o.forEach(([i,l,t])=>chunks(t).forEach(c=>{const k=vk(l,i)+'|'+c;if(!seen.has(k)){seen.add(k);out.push([vk(l,i),l,c])}}));return out};
