@@ -207,6 +207,22 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 .arw svg{width:34px;height:34px}
 .arw.nxt{background:#2bb24c;color:#fff;box-shadow:0 5px 0 #1d7f35;width:76px;height:76px}
 .arw.nxt svg{width:42px;height:42px}
+.lw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lwrow{grid-column:1/-1}
+.wchip{display:flex;align-items:center;gap:6px;background:#fff;color:var(--dk);border-radius:999px;padding:4px 16px 4px 8px;box-shadow:0 4px 0 #0002;font-size:20px;font-weight:800;min-height:50px}
+.card .wchip{background:#f3eefb}
+.wchip span{font-size:30px;line-height:1}
+.wchip em{font-style:normal;color:#e0457b}
+.trace .pad{width:min(100%,50vh,540px)}
+.runner{position:fixed;left:100vw;z-index:28;pointer-events:none;animation:run 4.6s linear forwards;text-align:center}
+.runner .hop{display:block;font-size:clamp(76px,12vw,120px);line-height:1;animation:hop .3s ease-in-out infinite alternate}
+.runner b{display:inline-block;font-size:26px;background:#fff;color:#2a1f3d;border-radius:999px;padding:0 14px;margin-top:4px}
+@keyframes run{to{transform:translateX(-135vw)}}
+@keyframes hop{to{transform:translateY(-24px) rotate(-4deg)}}
+.rs button.fall{animation:drop .9s ease-in forwards;pointer-events:none}
+@keyframes drop{25%{transform:translateY(-12px) rotate(-10deg)}100%{transform:translateY(170px) rotate(70deg);opacity:0}}
+.opts[hidden]{display:none}
+.rinfo{text-align:center;font-size:22px;font-weight:800;color:var(--ink);margin:4px 0}
 .end{text-align:center;padding-top:2vh}
 .end .ch{width:190px;height:240px;margin:0 auto}
 .end h2{font-size:clamp(38px,6vw,64px);color:var(--ink);margin:8px 0 4px;line-height:1.05}
@@ -242,6 +258,11 @@ const app=$('#app'),bub=$('#bub'),gch=$('#gch'),cfgp=$('#cfgp'),scrim=$('#scrim'
 const PAL=['#ff5a5f','#ff9f1c','#2ec4b6','#3a86ff','#8338ec','#ff4fa3','#06a77d','#f15bb5'];
 // [mayúscula, minúscula, nombre, palabra, dibujo]
 const L=[['A','a','a','Abeja','🐝'],['B','b','be','Barco','⛵'],['C','c','ce','Casa','🏠'],['D','d','de','Dado','🎲'],['E','e','e','Estrella','⭐'],['F','f','efe','Fresa','🍓'],['G','g','ge','Gato','🐱'],['H','h','hache','Helado','🍦'],['I','i','i','Isla','🏝️'],['J','j','jota','Jirafa','🦒'],['K','k','ka','Koala','🐨'],['L','l','ele','Luna','🌙'],['M','m','eme','Manzana','🍎'],['N','n','ene','Nube','☁️'],['Ñ','ñ','eñe','Ñu','🦬'],['O','o','o','Oso','🐻'],['P','p','pe','Pato','🦆'],['Q','q','cu','Queso','🧀'],['R','r','erre','Ratón','🐭'],['S','s','ese','Sol','☀️'],['T','t','te','Tomate','🍅'],['U','u','u','Uvas','🍇'],['V','v','uve','Vaca','🐮'],['W','w','uve doble','Kiwi','🥝'],['X','x','equis','Taxi','🚕'],['Y','y','ye','Yoyó','🪀'],['Z','z','zeta','Zapato','👟']];
+const LW={A:[['Abeja','🐝'],['Araña','🕷️'],['Avión','✈️']],B:[['Ballena','🐋'],['Búho','🦉'],['Barco','⛵']],C:[['Caballo','🐴'],['Cerdo','🐷'],['Conejo','🐰']],D:[['Delfín','🐬'],['Dinosaurio','🦕'],['Dado','🎲']],E:[['Elefante','🐘'],['Erizo','🦔'],['Estrella','⭐']],F:[['Foca','🦭'],['Flamenco','🦩'],['Fresa','🍓']],G:[['Gato','🐱'],['Gallina','🐔'],['Gorila','🦍']],H:[['Hormiga','🐜'],['Hipopótamo','🦛'],['Helado','🍦']],I:[['Iguana','🦎'],['Isla','🏝️'],['Imán','🧲']],J:[['Jirafa','🦒'],['Jabalí','🐗'],['Jabón','🧼']],K:[['Koala','🐨'],['Kiwi','🥝'],['Kárate','🥋']],L:[['León','🦁'],['Lobo','🐺'],['Loro','🦜']],M:[['Mono','🐒'],['Mariposa','🦋'],['Manzana','🍎']],N:[['Nube','☁️'],['Naranja','🍊'],['Nariz','👃']],'Ñ':[['Ñu','🦬'],['Ñandú','🐦']],O:[['Oso','🐻'],['Oveja','🐑'],['Ojo','👁️']],P:[['Perro','🐕'],['Pato','🦆'],['Pez','🐟']],Q:[['Queso','🧀'],['Quimono','👘']],R:[['Ratón','🐭'],['Rana','🐸'],['Rinoceronte','🦏']],S:[['Serpiente','🐍'],['Sol','☀️'],['Sandía','🍉']],T:[['Tigre','🐯'],['Tortuga','🐢'],['Tren','🚂']],U:[['Uvas','🍇'],['Unicornio','🦄']],V:[['Vaca','🐮'],['Volcán','🌋'],['Ventana','🪟']],W:[['Wifi','📶'],['Wafle','🧇']],X:[['Xilófono','🎶']],Y:[['Yoyó','🪀'],['Yate','🛥️']],Z:[['Zorro','🦊'],['Zapato','👟'],['Zanahoria','🥕']]};
+const lwPhrase=U=>{const l=L.find(x=>x[0]===U),w=LW[U].map(x=>x[0].toLowerCase());return `${cap(l[2])} de ${w.length>1?w.slice(0,-1).join(', ')+' y '+w[w.length-1]:w[0]}.`};
+const lwChips=U=>`<div class="lw">${LW[U].map(([w,e])=>`<button class="wchip" data-w="${w}"><span>${e}</span><b><em>${w[0]}</em>${w.slice(1)}</b></button>`).join('')}</div>`;
+// los dibujos de las palabras cruzan la pantalla dando saltitos
+function parade(U){const f=document.createDocumentFragment();LW[U].forEach(([w,e],i)=>{const d=document.createElement('div');d.className='runner';d.style.bottom=(14+(i%2)*16)+'%';d.style.animationDelay=(i*.9)+'s';d.innerHTML=`<span class="hop">${e}</span><b>${w}</b>`;f.appendChild(d)});document.body.appendChild(f);setTimeout(()=>document.querySelectorAll('.runner').forEach(x=>x.remove()),7500)}
 const N=[[0,'cero','🧺'],[1,'uno','🐘'],[2,'dos','🦋'],[3,'tres','🐢'],[4,'cuatro','🍓'],[5,'cinco','🐞'],[6,'seis','🍪'],[7,'siete','🐠'],[8,'ocho','🎈'],[9,'nueve','🌸'],[10,'diez','🐥']];
 const EM=['🍎','🐟','⭐','🎈','🐞','🌸','🍪','🚗','🦆','🍓'];
 const PRAISE=['¡Muy bien!','¡Genial!','¡Fantástico!','¡Qué bien lo haces!','¡Lo has conseguido!'];
@@ -371,7 +392,7 @@ const later=(fn,ms)=>{const n=nav;setTimeout(()=>{if(n===nav)fn()},ms)};
 const on=(sel,fn)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
 const V={};
 const UP={menu:'home',letters:'menu',numbers:'menu',mates:'menu',idiomas:'menu',lgrid:'letters',letter:'lgrid',ngrid:'numbers',number:'ngrid',find:'letters',count:'numbers',sum:'mates',rest:'mates',lang:'idiomas'};
-function go(v,a){nav++;hush();state={v,a:a===undefined?null:a};app.scrollTop=0;app.dataset.v=v;
+function go(v,a){nav++;hush();document.querySelectorAll('.runner,.rkfly,.puff').forEach(x=>x.remove());state={v,a:a===undefined?null:a};app.scrollTop=0;app.dataset.v=v;
  $('#back').style.visibility=v==='home'?'hidden':'visible';$('#home').style.visibility=(v==='home'||v==='menu')?'hidden':'visible';$('#guide').style.display=v==='home'?'none':'flex';V[v](a)}
 $('#home').onclick=()=>go('menu');
 $('#back').onclick=()=>{const v=state.v,a=state.a||{};
@@ -448,9 +469,10 @@ V.lgrid=()=>{ttl('Las letras');
 };
 V.letter=i=>{i=+i||0;const [U,lo,nm,w,e]=L[i],c=PAL[i%8],k=w.toLowerCase().indexOf(lo);ttl('La '+nm);
  const hw=w.slice(0,k)+'<em>'+w[k]+'</em>'+w.slice(k+1);
- app.innerHTML=`<section class="card" style="--c:${c}"><button class="glyph" id="gl">${U}<i>${lo}</i></button><div class="pic"><button class="emo" id="em" aria-label="${w}">${e}</button><div class="word">${hw}</div></div><div class="row"><button class="btn arw" id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="hr">Oír</button><button class="btn c" id="wr">Escribir</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
+ app.innerHTML=`<section class="card" style="--c:${c}"><button class="glyph" id="gl">${U}<i>${lo}</i></button><div class="pic"><button class="emo" id="em" aria-label="${w}">${e}</button><div class="word">${hw}</div></div><div class="lwrow">${lwChips(U)}</div><div class="row"><button class="btn arw" id="pv" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="hr">Oír</button><button class="btn c" id="wr">Escribir</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
  const talk=()=>say(0,`La ${like(i)}.`);
  $('#gl').onclick=()=>say(0,`La ${nm}.`);$('#em').onclick=()=>say(0,w);$('#hr').onclick=talk;
+ on('.wchip',b=>say(0,b.dataset.w));
  $('#pv').onclick=()=>go('letter',(i+L.length-1)%L.length);$('#nx').onclick=()=>go('letter',(i+1)%L.length);
  $('#wr').onclick=()=>go('trace',{t:'L',i,from:1});
  star('l'+U);talk();
@@ -563,16 +585,17 @@ V.trace=a=>{a=Object.assign({t:'L',i:0,low:CFG.low},a||{});state.a=a;
  const glyph=x=>isL?(a.low?x[1]:x[0]):String(x[0]);
  const ch=glyph(list[a.i]),key=(isL?'wL':'wN');
  ttl(isL?'A escribir letras':'A escribir números');
- app.innerHTML=`<section class="trace"><div class="strip">${list.map((x,j)=>`<button data-j="${j}" class="${S[key+glyph(x)]?'done':''}" style="background:${j===a.i?'#2a1f3d':PAL[j%8]}" aria-label="${isL?x[2]:x[1]}">${glyph(x)}</button>`).join('')}</div><div class="pad"><canvas id="cg"></canvas><canvas id="cd" aria-label="Zona para escribir"></canvas></div><div class="row">${isL?`<button class="btn" id="cs">${a.low?'ABC':'abc'}</button>`:''}<button class="btn c" id="dm" style="--c:${c}">Ver cómo</button><button class="btn" id="cl">Borrar</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
+ app.innerHTML=`<section class="trace"><div class="strip">${list.map((x,j)=>`<button data-j="${j}" class="${S[key+glyph(x)]?'done':''}" style="background:${j===a.i?'#2a1f3d':PAL[j%8]}" aria-label="${isL?x[2]:x[1]}">${glyph(x)}</button>`).join('')}</div>${isL?lwChips(L[a.i][0]):''}<div class="pad"><canvas id="cg"></canvas><canvas id="cd" aria-label="Zona para escribir"></canvas></div><div class="row">${isL?`<button class="btn" id="cs">${a.low?'ABC':'abc'}</button>`:''}<button class="btn c" id="dm" style="--c:${c}">Ver cómo</button><button class="btn" id="cl">Borrar</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
  on('.strip button',b=>go('trace',{...a,i:+b.dataset.j}));
  if(isL)$('#cs').onclick=()=>go('trace',{...a,low:!a.low});
  $('#nx').onclick=()=>go('trace',{...a,i:(a.i+1)%list.length});
  const sel=app.querySelector(`.strip [data-j="${a.i}"]`);try{sel.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
  const nm=isL?`la ${L[a.i][2]}${a.low?' pequeña':''}`:`el ${N[a.i][1]}`;
  say(gi,`Escribe ${nm}. ${CFG.help==='full'?'Empieza en el punto verde y sigue la flecha.':'Empieza en el punto verde.'}`);
- const n0=nav;requestAnimationFrame(()=>{if(n0===nav)tracer(ch,c,gi,key+ch,nm)});
+ on('.wchip',b=>say(gi,b.dataset.w));
+ const U=isL?L[a.i][0]:null,n0=nav;requestAnimationFrame(()=>{if(n0===nav)tracer(ch,c,gi,key+ch,nm,U)});
 };
-function tracer(ch,col,gi,key,nm){
+function tracer(ch,col,gi,key,nm,U){
  const P=app.querySelector('.pad'),g=$('#cg'),d=$('#cd');if(!P||!g||!GD[ch])return;
  const gx=g.getContext('2d'),dx=d.getContext('2d');
  const raw=GC[ch]||(GC[ch]=parseG(GD[ch]));
@@ -613,7 +636,7 @@ function tracer(ch,col,gi,key,nm){
  const reset=()=>{cur=0;fin=false;redrawD();drawGuide()};
  const pt=e=>{const r=d.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
  const ok=()=>{cur++;redrawD();drawGuide();
-  if(cur>=ST.length){fin=true;star(key);party();say(gi,`${praise()} ¡Has escrito ${nm}!`);const b=[...app.querySelectorAll('.strip button')].find(x=>x.textContent===ch);if(b)b.classList.add('done')}
+  if(cur>=ST.length){fin=true;star(key);party();if(U)parade(U);say(gi,[[praise(),'es'],[`¡Has escrito ${nm}!`,'es']].concat(U?[[lwPhrase(U),'es']]:[]));const b=[...app.querySelectorAll('.strip button')].find(x=>x.textContent===ch);if(b)b.classList.add('done')}
   else say(gi,`¡Bien! Ahora el punto ${DOT[cur%DOT.length][1]}.`)};
  const MSG={start:()=>`Empieza en el punto ${DOT[cur%DOT.length][1]}.`,rev:()=>'¡Casi! Hazlo en el otro sentido: sigue la flecha.',cov:()=>'¡Casi! Llega hasta el final del camino sin levantar el dedo.',out:()=>'¡Casi! Intenta no salirte del camino.',dot:()=>`Ahora toca el punto ${DOT[cur%DOT.length][1]} para hacer el puntito.`};
  const no=r=>{say(gi,MSG[r]());setTimeout(()=>{if(!ink&&!raf)redrawD()},300)};
@@ -809,14 +832,19 @@ V.sum=()=>{ttl('Sumar');let r=0;
  };round();
 };
 V.rest=()=>{ttl('Restar');let r=0;
- const round=()=>{if(r>=5)return end(5,'rest');let lock=false,cnt=0;
+ const round=()=>{if(r>=5)return end(5,'rest');let lock=false,cnt=0,gone=0,ready=false;
   const a=2+rnd(9),b=1+rnd(Math.min(a-1,5)),res=a-b,e=EM[rnd(EM.length)],o=options(res,3);
-  app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp wide">${Array.from({length:res},()=>`<button>${e}</button>`).join('')}${Array.from({length:b},()=>`<span class="gone">${e}</span>`).join('')}</div></div><p class="eqn">${a} − ${b} = ?</p><div class="opts three">${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
-  const ask=()=>say(5,`Había ${N[a][1]}. Quitamos ${N[b][1]}. ¿Cuántos quedan? Cuenta los que no están tachados.`);ask();$('#rp').onclick=ask;numMic(5,res);
-  on('.grp button',bt=>{if(bt.classList.contains('on'))return;bt.classList.add('on');cnt++;say(5,cap(N[cnt][1]))});
-  on('.opt',bt=>{if(lock)return;const x=+bt.dataset.x;
+  const quita=b===1?'Toca uno para quitarlo.':`Toca ${N[b][1]} para quitarlos.`;
+  app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp wide rs">${Array.from({length:a},()=>`<button>${e}</button>`).join('')}</div></div><p class="eqn">${a} − ${b} = ?</p><p class="rinfo" id="ri">Quita ${b}: toca ${b===1?'un dibujo':b+' dibujos'}</p><div class="opts three" id="op" hidden>${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
+  const ask=()=>say(5,ready?'¿Cuántos quedan? Cuéntalos.':[[`Hay ${N[a][1]}.`,'es'],[quita,'es']]);ask();$('#rp').onclick=ask;
+  on('.rs button',bt=>{if(lock||bt.classList.contains('fall')||bt.classList.contains('on'))return;
+   if(!ready){bt.classList.add('fall');gone++;
+    if(gone<b){say(5,cap(N[gone][1]));$('#ri').textContent=`Quitados: ${gone} de ${b}`}
+    else{ready=true;$('#ri').textContent='¿Cuántos quedan? Toca y cuenta';$('#op').hidden=false;numMic(5,res);say(5,[[cap(N[gone][1]),'es'],['¡Muy bien!','es'],['¿Cuántos quedan? Cuéntalos.','es']])}}
+   else{bt.classList.add('on');cnt++;say(5,cap(N[cnt][1]))}});
+  on('.opt',bt=>{if(lock||!ready)return;const x=+bt.dataset.x;
    if(x===res){lock=true;r++;app.querySelector('.eqn').textContent=`${a} − ${b} = ${res}`;win(bt,r,5,`${praise()} ${cap(N[a][1])} menos ${N[b][1]} ${res===1?'es':'son'} ${N[res][1]}.`,round)}
-   else{shake(bt);say(5,'¡Casi! Cuenta solo los que no están tachados.')}});
+   else{shake(bt);say(5,'¡Casi! Cuenta los que quedan.')}});
  };round();
 };
 
@@ -828,7 +856,8 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  [0,1,2,3,5].forEach(g=>{PRAISE.forEach(p=>add(g,p));add(g,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');add(g,'¡Tres, dos, uno! ¡Despegue!')});
  L.forEach((x,i)=>{add(0,`La ${like(i)}.`);add(0,`La ${x[2]}.`);add(0,x[3]);
   add(0,`¿Dónde está la ${x[2]}?`);add(0,`Esa es la ${x[2]}. ¡Prueba otra vez!`);
-  ['',' pequeña'].forEach(p=>{add(0,`Escribe la ${x[2]}${p}.`);add(0,`¡Has escrito la ${x[2]}${p}!`)})});
+  ['',' pequeña'].forEach(p=>{add(0,`Escribe la ${x[2]}${p}.`);add(0,`¡Has escrito la ${x[2]}${p}!`)});
+  add(0,lwPhrase(x[0]));LW[x[0]].forEach(([w])=>add(0,w))});
  N.forEach(([n,w])=>{add(2,`El ${w}. ¡Cuenta conmigo!`);if(n)add(2,`${cap(w)}. ¡Muy bien! Hay ${w}.`);add(2,`Escribe el ${w}.`);add(2,`¡Has escrito el ${w}!`);add(2,cap(w));add(5,cap(w));add(2,`Hay ${w}.`)});
  add(2,'El cero. Cero es cuando no hay nada.');
  [0,2].forEach(g=>{['Empieza en el punto verde y sigue la flecha.','Empieza en el punto verde.','¡Casi! Hazlo en el otro sentido: sigue la flecha.','¡Casi! Llega hasta el final del camino sin levantar el dedo.','¡Casi! Intenta no salirte del camino.','Ahora toca el punto verde para hacer el puntito.','Otra vez desde el principio.','Mira cómo se hace.'].forEach(t=>add(g,t));
@@ -837,7 +866,8 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){add(5,`¿Cuánto es ${num(a)} más ${num(b)}? Cuenta todos los dibujos juntos.`);add(5,`${cap(num(a))} más ${num(b)} son ${num(a+b)}.`)}
  add(5,'¡Casi! Toca cada dibujo y cuéntalos todos.');
  for(let a=2;a<=10;a++)for(let b=1;b<=Math.min(a-1,5);b++){const r=a-b;add(5,`Había ${num(a)}. Quitamos ${num(b)}. ¿Cuántos quedan? Cuenta los que no están tachados.`);add(5,`${cap(num(a))} menos ${num(b)} ${r===1?'es':'son'} ${num(r)}.`)}
- add(5,'¡Casi! Cuenta solo los que no están tachados.');
+ add(5,'¡Casi! Cuenta los que quedan.');add(5,'¿Cuántos quedan? Cuéntalos.');add(5,'Toca uno para quitarlo.');
+ for(let k=2;k<=10;k++)add(5,`Hay ${num(k)}.`);for(let k=2;k<=5;k++)add(5,`Toca ${num(k)} para quitarlos.`);
  [1,2,4,5].forEach(g=>{add(g,'Necesito permiso para usar el micrófono.');add(g,'No te he oído. Toca el micrófono y habla.')});
  [2,5].forEach(g=>N.forEach(([n,w])=>add(g,`He oído ${w}. ¡Prueba otra vez!`)));
  [1,4].forEach(g=>{['¡Muy bien dicho!','¡Casi! Escucha:','Prueba otra vez.','¡Buen intento! Se dice','¡Repítelo!','¿Qué letra es?','Se dice'].forEach(t=>add(g,t))});
