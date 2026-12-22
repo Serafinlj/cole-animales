@@ -223,6 +223,13 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 @keyframes drop{25%{transform:translateY(-12px) rotate(-10deg)}100%{transform:translateY(170px) rotate(70deg);opacity:0}}
 .opts[hidden]{display:none}
 .rinfo{text-align:center;font-size:22px;font-weight:800;color:var(--ink);margin:4px 0}
+.stay{position:fixed;z-index:27;display:flex;flex-direction:column;align-items:center;width:124px;padding:4px;transition:transform 2s cubic-bezier(.25,.6,.35,1)}
+.stay .hop{font-size:clamp(60px,8.5vw,90px);line-height:1;animation:hop .3s ease-in-out infinite alternate}
+.stay.landed .hop{animation:none}
+.stay.tap .hop{animation:boing .45s}
+@keyframes boing{40%{transform:scale(1.3) rotate(-6deg)}}
+.stay b{font-size:20px;background:#fff;color:#2a1f3d;border-radius:999px;padding:0 12px;margin-top:3px;box-shadow:0 3px 0 #0002;white-space:nowrap}
+.stay b em{font-style:normal;color:#e0457b}
 .end{text-align:center;padding-top:2vh}
 .end .ch{width:190px;height:240px;margin:0 auto}
 .end h2{font-size:clamp(38px,6vw,64px);color:var(--ink);margin:8px 0 4px;line-height:1.05}
@@ -262,6 +269,16 @@ const LW={A:[['Abeja','🐝'],['Araña','🕷️'],['Avión','✈️']],B:[['Bal
 const lwPhrase=U=>{const l=L.find(x=>x[0]===U),w=LW[U].map(x=>x[0].toLowerCase());return `${cap(l[2])} de ${w.length>1?w.slice(0,-1).join(', ')+' y '+w[w.length-1]:w[0]}.`};
 const lwChips=U=>`<div class="lw">${LW[U].map(([w,e])=>`<button class="wchip" data-w="${w}"><span>${e}</span><b><em>${w[0]}</em>${w.slice(1)}</b></button>`).join('')}</div>`;
 // los dibujos de las palabras cruzan la pantalla dando saltitos
+function settle(U,gi){const P=app.querySelector('.pad');if(!P)return;document.querySelectorAll('.stay').forEach(x=>x.remove());
+ const r=P.getBoundingClientRect(),W=innerWidth,iw=124;
+ LW[U].forEach(([w,e],i)=>{const right=i%2===0,row=Math.floor(i/2);
+  const x=Math.max(4,Math.min(W-iw-4,right?r.right+14:r.left-14-iw)),y=r.top+16+row*150+(right?0:50);
+  const b=document.createElement('button');b.className='stay';b.setAttribute('aria-label',w);
+  Object.assign(b.style,{left:x+'px',top:y+'px',transform:`translateX(${W-x+60}px)`,transitionDelay:(i*.7)+'s'});
+  b.innerHTML=`<span class="hop">${e}</span><b><em>${w[0]}</em>${w.slice(1)}</b>`;
+  b.onclick=()=>{b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');say(gi,w)};
+  document.body.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform='none'}));
+  setTimeout(()=>b.classList.add('landed'),2000+i*700)})}
 function parade(U){const f=document.createDocumentFragment();LW[U].forEach(([w,e],i)=>{const d=document.createElement('div');d.className='runner';d.style.bottom=(14+(i%2)*16)+'%';d.style.animationDelay=(i*.9)+'s';d.innerHTML=`<span class="hop">${e}</span><b>${w}</b>`;f.appendChild(d)});document.body.appendChild(f);setTimeout(()=>document.querySelectorAll('.runner').forEach(x=>x.remove()),7500)}
 const N=[[0,'cero','🧺'],[1,'uno','🐘'],[2,'dos','🦋'],[3,'tres','🐢'],[4,'cuatro','🍓'],[5,'cinco','🐞'],[6,'seis','🍪'],[7,'siete','🐠'],[8,'ocho','🎈'],[9,'nueve','🌸'],[10,'diez','🐥']];
 const EM=['🍎','🐟','⭐','🎈','🐞','🌸','🍪','🚗','🦆','🍓'];
@@ -392,7 +409,7 @@ const later=(fn,ms)=>{const n=nav;setTimeout(()=>{if(n===nav)fn()},ms)};
 const on=(sel,fn)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
 const V={};
 const UP={menu:'home',letters:'menu',numbers:'menu',mates:'menu',idiomas:'menu',lgrid:'letters',letter:'lgrid',ngrid:'numbers',number:'ngrid',find:'letters',count:'numbers',sum:'mates',rest:'mates',lang:'idiomas'};
-function go(v,a){nav++;hush();document.querySelectorAll('.runner,.rkfly,.puff').forEach(x=>x.remove());state={v,a:a===undefined?null:a};app.scrollTop=0;app.dataset.v=v;
+function go(v,a){nav++;hush();document.querySelectorAll('.runner,.rkfly,.puff,.stay').forEach(x=>x.remove());state={v,a:a===undefined?null:a};app.scrollTop=0;app.dataset.v=v;
  $('#back').style.visibility=v==='home'?'hidden':'visible';$('#home').style.visibility=(v==='home'||v==='menu')?'hidden':'visible';$('#guide').style.display=v==='home'?'none':'flex';V[v](a)}
 $('#home').onclick=()=>go('menu');
 $('#back').onclick=()=>{const v=state.v,a=state.a||{};
@@ -585,14 +602,13 @@ V.trace=a=>{a=Object.assign({t:'L',i:0,low:CFG.low},a||{});state.a=a;
  const glyph=x=>isL?(a.low?x[1]:x[0]):String(x[0]);
  const ch=glyph(list[a.i]),key=(isL?'wL':'wN');
  ttl(isL?'A escribir letras':'A escribir números');
- app.innerHTML=`<section class="trace"><div class="strip">${list.map((x,j)=>`<button data-j="${j}" class="${S[key+glyph(x)]?'done':''}" style="background:${j===a.i?'#2a1f3d':PAL[j%8]}" aria-label="${isL?x[2]:x[1]}">${glyph(x)}</button>`).join('')}</div>${isL?lwChips(L[a.i][0]):''}<div class="pad"><canvas id="cg"></canvas><canvas id="cd" aria-label="Zona para escribir"></canvas></div><div class="row">${isL?`<button class="btn" id="cs">${a.low?'ABC':'abc'}</button>`:''}<button class="btn c" id="dm" style="--c:${c}">Ver cómo</button><button class="btn" id="cl">Borrar</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
+ app.innerHTML=`<section class="trace"><div class="strip">${list.map((x,j)=>`<button data-j="${j}" class="${S[key+glyph(x)]?'done':''}" style="background:${j===a.i?'#2a1f3d':PAL[j%8]}" aria-label="${isL?x[2]:x[1]}">${glyph(x)}</button>`).join('')}</div><div class="pad"><canvas id="cg"></canvas><canvas id="cd" aria-label="Zona para escribir"></canvas></div><div class="row">${isL?`<button class="btn" id="cs">${a.low?'ABC':'abc'}</button>`:''}<button class="btn c" id="dm" style="--c:${c}">Ver cómo</button><button class="btn" id="cl">Borrar</button><button class="btn arw nxt" id="nx" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>`;
  on('.strip button',b=>go('trace',{...a,i:+b.dataset.j}));
  if(isL)$('#cs').onclick=()=>go('trace',{...a,low:!a.low});
  $('#nx').onclick=()=>go('trace',{...a,i:(a.i+1)%list.length});
  const sel=app.querySelector(`.strip [data-j="${a.i}"]`);try{sel.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
  const nm=isL?`la ${L[a.i][2]}${a.low?' pequeña':''}`:`el ${N[a.i][1]}`;
  say(gi,`Escribe ${nm}. ${CFG.help==='full'?'Empieza en el punto verde y sigue la flecha.':'Empieza en el punto verde.'}`);
- on('.wchip',b=>say(gi,b.dataset.w));
  const U=isL?L[a.i][0]:null,n0=nav;requestAnimationFrame(()=>{if(n0===nav)tracer(ch,c,gi,key+ch,nm,U)});
 };
 function tracer(ch,col,gi,key,nm,U){
@@ -636,7 +652,7 @@ function tracer(ch,col,gi,key,nm,U){
  const reset=()=>{cur=0;fin=false;redrawD();drawGuide()};
  const pt=e=>{const r=d.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
  const ok=()=>{cur++;redrawD();drawGuide();
-  if(cur>=ST.length){fin=true;star(key);party();if(U)parade(U);say(gi,[[praise(),'es'],[`¡Has escrito ${nm}!`,'es']].concat(U?[[lwPhrase(U),'es']]:[]));const b=[...app.querySelectorAll('.strip button')].find(x=>x.textContent===ch);if(b)b.classList.add('done')}
+  if(cur>=ST.length){fin=true;star(key);party();if(U)settle(U,gi);say(gi,[[praise(),'es'],[`¡Has escrito ${nm}!`,'es']].concat(U?[[lwPhrase(U),'es']]:[]));const b=[...app.querySelectorAll('.strip button')].find(x=>x.textContent===ch);if(b)b.classList.add('done')}
   else say(gi,`¡Bien! Ahora el punto ${DOT[cur%DOT.length][1]}.`)};
  const MSG={start:()=>`Empieza en el punto ${DOT[cur%DOT.length][1]}.`,rev:()=>'¡Casi! Hazlo en el otro sentido: sigue la flecha.',cov:()=>'¡Casi! Llega hasta el final del camino sin levantar el dedo.',out:()=>'¡Casi! Intenta no salirte del camino.',dot:()=>`Ahora toca el punto ${DOT[cur%DOT.length][1]} para hacer el puntito.`};
  const no=r=>{say(gi,MSG[r]());setTimeout(()=>{if(!ink&&!raf)redrawD()},300)};
