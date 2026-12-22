@@ -35,7 +35,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #shell{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
 #top{display:flex;align-items:center;gap:10px;padding:10px 16px}
 #back,#cfg,#home{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--dk);box-shadow:0 4px 0 #0002;flex:none;display:grid;place-items:center}
-#back{font-size:40px;line-height:1;visibility:hidden}
+#back{visibility:hidden;background:#e63946;color:#fff;box-shadow:0 4px 0 #a91d2a}#back svg{width:32px;height:32px}
 #cfg{color:#6b5b95}#cfg svg{width:30px;height:30px}#home{color:#e0457b;visibility:hidden}#home svg{width:30px;height:30px}
 h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.05;color:var(--ink)}
 #stars{background:#ffd23f;color:var(--dk);border-radius:30px;padding:4px 16px;font-size:24px;font-weight:800;box-shadow:0 4px 0 #c99a00;flex:none;min-height:48px}
@@ -75,7 +75,7 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 <g><circle cx="300" cy="720" r="9" fill="#ff5a5f"/><circle cx="300" cy="720" r="4" fill="#ffd23f"/><circle cx="700" cy="740" r="9" fill="#ff4fa3"/><circle cx="700" cy="740" r="4" fill="#fff"/><circle cx="1000" cy="725" r="9" fill="#3a86ff"/><circle cx="1000" cy="725" r="4" fill="#ffd23f"/></g>
 </svg>
 <div id="shell">
-<header id="top"><button id="back" aria-label="Volver">‹</button><button id="home" aria-label="Ir al menú principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5h3v5h5V10" fill="currentColor"/></svg></button><h1 id="ttl"></h1><button id="stars" aria-label="Ver mis estrellas">★ <b id="sn">0</b></button><button id="cfg" aria-label="Ajustes" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="7.2"/><rect x="10" y="1" width="4" height="22" rx="1.6"/><rect x="10" y="1" width="4" height="22" rx="1.6" transform="rotate(45 12 12)"/><rect x="10" y="1" width="4" height="22" rx="1.6" transform="rotate(90 12 12)"/><rect x="10" y="1" width="4" height="22" rx="1.6" transform="rotate(135 12 12)"/></g><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></button></header>
+<header id="top"><button id="back" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="home" aria-label="Ir al menú principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5h3v5h5V10" fill="currentColor"/></svg></button><h1 id="ttl"></h1><button id="stars" aria-label="Ver mis estrellas">★ <b id="sn">0</b></button><button id="cfg" aria-label="Ajustes" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="7.2"/><rect x="10" y="1" width="4" height="22" rx="1.6"/><rect x="10" y="1" width="4" height="22" rx="1.6" transform="rotate(45 12 12)"/><rect x="10" y="1" width="4" height="22" rx="1.6" transform="rotate(90 12 12)"/><rect x="10" y="1" width="4" height="22" rx="1.6" transform="rotate(135 12 12)"/></g><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></button></header>
 <style>
 .home{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:1vh;text-align:center}
 .home h2{font-size:clamp(44px,8vw,86px);font-weight:800;line-height:1;margin:0;color:#fff;text-shadow:0 5px 0 #e0457b,0 10px 0 #0002}
@@ -84,8 +84,8 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 .cast svg{height:clamp(110px,18vw,200px)}
 .cast small{font-size:17px;color:var(--ink);font-weight:800}
 @media(max-width:600px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.big{background:var(--ac);color:#fff;font-size:clamp(30px,5vw,44px);font-weight:800;padding:10px 48px;border-radius:999px;box-shadow:0 8px 0 #c23a3f}
-.big:active{transform:translateY(6px);box-shadow:0 2px 0 #c23a3f}
+.big{background:#2bb24c;color:#fff;font-size:clamp(30px,5vw,44px);font-weight:800;padding:10px 48px;border-radius:999px;box-shadow:0 8px 0 #1d7f35}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #1d7f35}
 .note{font-size:16px;margin:0;color:var(--ink);opacity:.85}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;max-width:1100px;margin:0 auto}
 .tile{border-radius:32px;padding:10px 16px;display:flex;align-items:center;gap:10px;min-height:140px;box-shadow:0 8px 0 #0002;text-align:left;color:var(--dk)}
@@ -205,6 +205,8 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 .fc.sp .fw{font-size:clamp(90px,16vw,160px)}
 .arw{width:64px;height:64px;min-height:64px;padding:0;border-radius:50%;display:inline-grid;place-items:center}
 .arw svg{width:34px;height:34px}
+.arw{background:#e63946;color:#fff;box-shadow:0 5px 0 #a91d2a}
+.btn.again{background:#2bb24c;color:#fff;box-shadow:0 5px 0 #1d7f35}
 .arw.nxt{background:#2bb24c;color:#fff;box-shadow:0 5px 0 #1d7f35;width:76px;height:76px}
 .arw.nxt svg{width:42px;height:42px}
 .lw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -230,6 +232,8 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 @keyframes boing{40%{transform:scale(1.3) rotate(-6deg)}}
 .stay b{font-size:20px;background:#fff;color:#2a1f3d;border-radius:999px;padding:0 12px;margin-top:3px;box-shadow:0 3px 0 #0002;white-space:nowrap}
 .stay b em{font-style:normal;color:#e0457b}
+.backb{display:inline-flex;align-items:center;gap:8px;background:#e63946;color:#fff;box-shadow:0 5px 0 #a91d2a}
+.backb svg{width:28px;height:28px}
 .end{text-align:center;padding-top:2vh}
 .end .ch{width:190px;height:240px;margin:0 auto}
 .end h2{font-size:clamp(38px,6vw,64px);color:var(--ink);margin:8px 0 4px;line-height:1.05}
@@ -733,7 +737,7 @@ V.quiz=a=>{const l=a.l,c=a.c,G=LANG[l],its=items(l,c);ttl('¡A jugar! · '+G.sel
  const round=()=>{if(r>=5)return end(G.gi,'quiz',{l,c});let lock=false,t;
   do{t=rnd(its.length)}while(t===last&&its.length>1);last=t;
   const o=[t];while(o.length<Math.min(3,its.length)){const x=rnd(its.length);if(!o.includes(x))o.push(x)}shuffle(o);
-  app.innerHTML=`<section class="gwrap"><div class="game"><div class="opts three">${o.map((x,j)=>`<button class="opt" data-x="${x}" style="background:${c==='col'?'#fff':PAL[(x+j)%8]}">${its[x].opt}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
+  app.innerHTML=`<section class="gwrap"><div class="game"><div class="opts three">${o.map((x,j)=>`<button class="opt" data-x="${x}" style="background:${c==='col'?'#fff':PAL[(x+j)%8]}">${its[x].opt}</button>`).join('')}</div><div class="row"><button class="btn again" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
   const ask=()=>say(G.gi,[['Busca:','es'],[its[t].ask,l]]);ask();$('#rp').onclick=ask;
   on('.opt',b=>{if(lock)return;const x=+b.dataset.x;
    if(x===t){lock=true;r++;win(b,r,G.gi,[[praise(),'es'],[its[t].ask,l]].concat(its[t].es?[[`es ${its[t].es}.`,'es']]:[]),round)}
@@ -789,7 +793,7 @@ V.speak=a=>{const l=a.l,c=a.c,G=LANG[l],its=items(l,c);ttl('¡A hablar! · '+G.s
 
 /* ---- juegos ---- */
 function end(gi,v,a){S._g=(+S._g||0)+1;save();count();party();
- app.innerHTML=`<section class="end"><div class="ch">${svg(CH[gi].k)}</div><h2>¡Enhorabuena!<br>¡Lo has conseguido!</h2><p class="note">Has ganado una estrella ★</p><div class="row"><button class="big" id="ag">¡Otra vez!</button><button class="btn" id="mn">Menú</button></div></section>`;
+ app.innerHTML=`<section class="end"><div class="ch">${svg(CH[gi].k)}</div><h2>¡Enhorabuena!<br>¡Lo has conseguido!</h2><p class="note">Has ganado una estrella ★</p><div class="row"><button class="big" id="ag">¡Otra vez!</button><button class="btn backb" id="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menú</span></button></div></section>`;
  $('#ag').onclick=()=>go(v,a);$('#mn').onclick=()=>go('menu');
  say(gi,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');
 }
@@ -817,7 +821,7 @@ const win=async(b,r,gi,text,next)=>{b.classList.add('yes');party();setRocket(r);
 V.find=()=>{ttl('¿Dónde está?');let r=0;
  const round=()=>{if(r>=5)return end(0,'find');let lock=false;
   const t=rnd(L.length),o=[t];while(o.length<4){const x=rnd(L.length);if(!o.includes(x))o.push(x)}shuffle(o);
-  app.innerHTML=`<section class="gwrap"><div class="game"><div class="opts">${o.map((x,j)=>`<button class="opt" data-x="${x}" style="background:${PAL[(x+j)%8]}" aria-label="${L[x][2]}">${L[x][0]}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
+  app.innerHTML=`<section class="gwrap"><div class="game"><div class="opts">${o.map((x,j)=>`<button class="opt" data-x="${x}" style="background:${PAL[(x+j)%8]}" aria-label="${L[x][2]}">${L[x][0]}</button>`).join('')}</div><div class="row"><button class="btn again" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
   const ask=()=>say(0,`¿Dónde está la ${L[t][2]}?`);ask();$('#rp').onclick=ask;
   on('.opt',b=>{if(lock)return;const x=+b.dataset.x;
    if(x===t){lock=true;r++;win(b,r,0,`${praise()} La ${like(t)}.`,round)}
@@ -839,7 +843,7 @@ V.sum=()=>{ttl('Sumar');let r=0;
  const round=()=>{if(r>=5)return end(5,'sum');let lock=false,cnt=0;
   const a=1+rnd(5),b=1+rnd(5),s=a+b,e=EM[rnd(EM.length)],o=options(s,3);
   const it=n=>Array.from({length:n},()=>`<button>${e}</button>`).join('');
-  app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp">${it(a)}</div><span class="sym">+</span><div class="grp">${it(b)}</div></div><p class="eqn">${a} + ${b} = ?</p><div class="opts three">${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
+  app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp">${it(a)}</div><span class="sym">+</span><div class="grp">${it(b)}</div></div><p class="eqn">${a} + ${b} = ?</p><div class="opts three">${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn again" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
   const ask=()=>say(5,`¿Cuánto es ${N[a][1]} más ${N[b][1]}? Cuenta todos los dibujos juntos.`);ask();$('#rp').onclick=ask;numMic(5,s);
   on('.grp button',bt=>{if(bt.classList.contains('on'))return;bt.classList.add('on');cnt++;say(5,cap(N[cnt][1]))});
   on('.opt',bt=>{if(lock)return;const x=+bt.dataset.x;
@@ -851,7 +855,7 @@ V.rest=()=>{ttl('Restar');let r=0;
  const round=()=>{if(r>=5)return end(5,'rest');let lock=false,cnt=0,gone=0,ready=false;
   const a=2+rnd(9),b=1+rnd(Math.min(a-1,5)),res=a-b,e=EM[rnd(EM.length)],o=options(res,3);
   const quita=b===1?'Toca uno para quitarlo.':`Toca ${N[b][1]} para quitarlos.`;
-  app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp wide rs">${Array.from({length:a},()=>`<button>${e}</button>`).join('')}</div></div><p class="eqn">${a} − ${b} = ?</p><p class="rinfo" id="ri">Quita ${b}: toca ${b===1?'un dibujo':b+' dibujos'}</p><div class="opts three" id="op" hidden>${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
+  app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp wide rs">${Array.from({length:a},()=>`<button>${e}</button>`).join('')}</div></div><p class="eqn">${a} − ${b} = ?</p><p class="rinfo" id="ri">Quita ${b}: toca ${b===1?'un dibujo':b+' dibujos'}</p><div class="opts three" id="op" hidden>${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn again" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
   const ask=()=>say(5,ready?'¿Cuántos quedan? Cuéntalos.':[[`La operación es ${N[a][1]} menos ${N[b][1]}.`,'es'],[`Hay ${N[a][1]}.`,'es'],[quita,'es']]);ask();$('#rp').onclick=ask;
   on('.rs button',bt=>{if(lock||bt.classList.contains('fall')||bt.classList.contains('on'))return;
    if(!ready){bt.classList.add('fall');gone++;
