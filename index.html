@@ -836,7 +836,7 @@ V.rest=()=>{ttl('Restar');let r=0;
   const a=2+rnd(9),b=1+rnd(Math.min(a-1,5)),res=a-b,e=EM[rnd(EM.length)],o=options(res,3);
   const quita=b===1?'Toca uno para quitarlo.':`Toca ${N[b][1]} para quitarlos.`;
   app.innerHTML=`<section class="gwrap"><div class="game"><div class="eq"><div class="grp wide rs">${Array.from({length:a},()=>`<button>${e}</button>`).join('')}</div></div><p class="eqn">${a} − ${b} = ?</p><p class="rinfo" id="ri">Quita ${b}: toca ${b===1?'un dibujo':b+' dibujos'}</p><div class="opts three" id="op" hidden>${o.map(x=>`<button class="opt" data-x="${x}" style="background:${PAL[x%8]}" aria-label="${N[x][1]}">${x}</button>`).join('')}</div><div class="row"><button class="btn" id="rp">Oír otra vez</button></div></div>${rocket(r)}</section>`;
-  const ask=()=>say(5,ready?'¿Cuántos quedan? Cuéntalos.':[[`Hay ${N[a][1]}.`,'es'],[quita,'es']]);ask();$('#rp').onclick=ask;
+  const ask=()=>say(5,ready?'¿Cuántos quedan? Cuéntalos.':[[`La operación es ${N[a][1]} menos ${N[b][1]}.`,'es'],[`Hay ${N[a][1]}.`,'es'],[quita,'es']]);ask();$('#rp').onclick=ask;
   on('.rs button',bt=>{if(lock||bt.classList.contains('fall')||bt.classList.contains('on'))return;
    if(!ready){bt.classList.add('fall');gone++;
     if(gone<b){say(5,cap(N[gone][1]));$('#ri').textContent=`Quitados: ${gone} de ${b}`}
@@ -867,7 +867,7 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  add(5,'¡Casi! Toca cada dibujo y cuéntalos todos.');
  for(let a=2;a<=10;a++)for(let b=1;b<=Math.min(a-1,5);b++){const r=a-b;add(5,`Había ${num(a)}. Quitamos ${num(b)}. ¿Cuántos quedan? Cuenta los que no están tachados.`);add(5,`${cap(num(a))} menos ${num(b)} ${r===1?'es':'son'} ${num(r)}.`)}
  add(5,'¡Casi! Cuenta los que quedan.');add(5,'¿Cuántos quedan? Cuéntalos.');add(5,'Toca uno para quitarlo.');
- for(let k=2;k<=10;k++)add(5,`Hay ${num(k)}.`);for(let k=2;k<=5;k++)add(5,`Toca ${num(k)} para quitarlos.`);
+ for(let k=2;k<=10;k++)add(5,`Hay ${num(k)}.`);for(let a=2;a<=10;a++)for(let b=1;b<=Math.min(a-1,5);b++)add(5,`La operación es ${num(a)} menos ${num(b)}.`);for(let k=2;k<=5;k++)add(5,`Toca ${num(k)} para quitarlos.`);
  [1,2,4,5].forEach(g=>{add(g,'Necesito permiso para usar el micrófono.');add(g,'No te he oído. Toca el micrófono y habla.')});
  [2,5].forEach(g=>N.forEach(([n,w])=>add(g,`He oído ${w}. ¡Prueba otra vez!`)));
  [1,4].forEach(g=>{['¡Muy bien dicho!','¡Casi! Escucha:','Prueba otra vez.','¡Buen intento! Se dice','¡Repítelo!','¿Qué letra es?','Se dice'].forEach(t=>add(g,t))});
