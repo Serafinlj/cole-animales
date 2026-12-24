@@ -79,11 +79,11 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 <style>
 .home{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:1vh;text-align:center}
 .home h2{font-size:clamp(44px,8vw,86px);font-weight:800;line-height:1;margin:0;color:#fff;text-shadow:0 5px 0 #e0457b,0 10px 0 #0002}
-.cast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,960px)}
+.cast{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:min(100%,960px)}
 .cast button{display:flex;flex-direction:column;align-items:center;padding:0}
 .cast svg{height:clamp(110px,18vw,200px)}
 .cast small{font-size:17px;color:var(--ink);font-weight:800}
-@media(max-width:600px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cast{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .big{background:#2bb24c;color:#fff;font-size:clamp(30px,5vw,44px);font-weight:800;padding:10px 48px;border-radius:999px;box-shadow:0 8px 0 #1d7f35}
 .big:active{transform:translateY(6px);box-shadow:0 2px 0 #1d7f35}
 .note{font-size:16px;margin:0;color:var(--ink);opacity:.85}
@@ -175,6 +175,7 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 .tile .ch.two{width:150px;display:flex}.tile .ch.two svg{width:50%}
 .hub{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:900px}
 .hub .tile{min-height:160px}
+.tile .sym.sm{font-size:30px;letter-spacing:.02em}
 .tile .sym{font-size:clamp(46px,6vw,66px);font-weight:800;width:120px;margin:0;text-align:center;flex:none;line-height:1;letter-spacing:-.02em}
 .gwrap{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:14px;max-width:900px;margin:0 auto;align-items:stretch}
 .gwrap .game{max-width:none;margin:0}
@@ -234,6 +235,34 @@ h1{margin:0;flex:1;font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.
 .stay b em{font-style:normal;color:#e0457b}
 .backb{display:inline-flex;align-items:center;gap:8px;background:#e63946;color:#fff;box-shadow:0 5px 0 #a91d2a}
 .backb svg{width:28px;height:28px}
+.vows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;max-width:980px;margin:0 auto}
+.vw{background:var(--paper);color:var(--dk);border-radius:30px;padding:12px 8px;box-shadow:0 8px 0 #0002;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vw.tap{animation:boing .45s}
+.vl{font-size:clamp(70px,11vw,110px);font-weight:800;line-height:1;color:var(--c)}.vl i{font-style:normal;font-size:.55em;margin-left:.08em}
+.ve{font-size:clamp(46px,7vw,64px);line-height:1.1}
+.vw b{font-size:22px}.vw b em{font-style:normal;color:var(--c)}
+.sylv,.wordv{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc.build{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.bl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bc{font-size:clamp(80px,13vw,130px);font-weight:800;color:#2a1f3d;line-height:1}
+.plus{font-size:50px;font-weight:800;color:#8338ec}
+.bv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vbtn{width:64px;height:64px;border-radius:20px;background:var(--c);color:#fff;font-size:38px;font-weight:800;box-shadow:0 5px 0 #0002}
+.res{font-size:clamp(90px,15vw,150px);font-weight:800;text-align:center;color:#c9c2dc;line-height:1}
+.res .rc{color:#2a1f3d}.res.pop{animation:boing .5s}
+.sylrow .sch{background:#fff;color:var(--c);font-size:34px;font-weight:800;border-radius:20px;padding:4px 18px;box-shadow:0 5px 0 #0002;min-height:60px}
+.fc.rw{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.syls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sy{background:#fff;color:var(--c);border:4px solid var(--c);border-radius:22px;font-size:clamp(54px,9vw,96px);font-weight:800;line-height:1.05;padding:6px 14px;transition:transform .2s,background .2s}
+.sy.hi{background:var(--c);color:#fff;transform:translateY(-8px) scale(1.06)}
+.syls.one{gap:2px}.syls.one .sy{border:0;padding:4px 4px;background:none}.syls.one .sy.hi{background:var(--c);color:#fff}
+.pic2{position:relative;width:min(100%,200px);aspect-ratio:1;margin:0 auto;border-radius:30px;background:#ffd23f;box-shadow:0 6px 0 #c99a00}
+.pic2 .q{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;font-weight:800;color:#fff;transition:opacity .3s}
+.pic2 .e2{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;opacity:0;transform:scale(.3);transition:all .45s cubic-bezier(.3,1.6,.5,1)}
+.pic2.show{background:#fff;box-shadow:0 6px 0 #0002}.pic2.show .q{opacity:0}.pic2.show .e2{opacity:1;transform:none}
+.big2{font-size:28px;padding:8px 36px;min-height:70px}
+.fc.rq{grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+@media(max-width:640px){.fc.build,.fc.rw{grid-template-columns:minmax(0,1fr)}}
 .end{text-align:center;padding-top:2vh}
 .end .ch{width:190px;height:240px;margin:0 auto}
 .end h2{font-size:clamp(38px,6vw,64px);color:var(--ink);margin:8px 0 4px;line-height:1.05}
@@ -301,6 +330,7 @@ const DR={
  cat:()=>BODY('#a3acc4','#e0529c')+`<path d="M28 44L32 6L56 26Z" fill="#a3acc4"/><path d="M92 44L88 6L64 26Z" fill="#a3acc4"/><path d="M33 34L35 15L48 26Z" fill="#ffadc6"/><path d="M87 34L85 15L72 26Z" fill="#ffadc6"/><circle cx="60" cy="56" r="35" fill="#a3acc4"/><ellipse cx="60" cy="70" rx="15" ry="10" fill="#e3e7f1"/>${CK(64,23)}${EY(52,13)}<path d="M55 63h10l-5 5z" fill="#ff7aa2"/>${MO(73,4.5)}<path d="M38 66h-16M38 71l-15 4M82 66h16M82 71l15 4" stroke="#5d6680" stroke-width="2" stroke-linecap="round"/>`,
  frog:()=>BODY('#5cc35b','#ff8c42')+`<circle cx="38" cy="30" r="16" fill="#5cc35b"/><circle cx="82" cy="30" r="16" fill="#5cc35b"/><ellipse cx="60" cy="62" rx="42" ry="30" fill="#5cc35b"/><circle cx="38" cy="30" r="10" fill="#fff"/><circle cx="82" cy="30" r="10" fill="#fff"/>${EY(31,22)}${CK(70,28)}<circle cx="55" cy="58" r="1.6" fill="#2e7d32"/><circle cx="65" cy="58" r="1.6" fill="#2e7d32"/>${MO(70,12)}<path d="M48 96l12 6-12 6zM72 96l-12 6 12 6z" fill="#e63946"/><circle cx="60" cy="102" r="3.5" fill="#b5172b"/>`
 };
+DR.owl=()=>`<ellipse cx="60" cy="139" rx="34" ry="5" fill="#0002"/><ellipse cx="60" cy="112" rx="32" ry="29" fill="#9c6b3f"/><ellipse cx="60" cy="117" rx="21" ry="20" fill="#ecd3ad"/><path d="M29 98q-12 18 3 36M91 98q12 18-3 36" stroke="#7a5230" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="39" y="113" width="42" height="23" rx="3" fill="#e63946"/><rect x="58.5" y="113" width="3" height="23" fill="#b5172b"/><path d="M29 30L34 2L50 20ZM91 30L86 2L70 20Z" fill="#7a5230"/><circle cx="60" cy="52" r="38" fill="#9c6b3f"/><ellipse cx="60" cy="58" rx="32" ry="28" fill="#d8b48a"/><circle cx="46" cy="50" r="13" fill="#fff"/><circle cx="74" cy="50" r="13" fill="#fff"/>${EY(50,14)}<circle cx="46" cy="50" r="15.5" fill="none" stroke="#2a1f3d" stroke-width="3"/><circle cx="74" cy="50" r="15.5" fill="none" stroke="#2a1f3d" stroke-width="3"/><path d="M61.5 49h-3" stroke="#2a1f3d" stroke-width="3"/><path d="M55 62h10l-5 8z" fill="#ff9f1c"/>${CK(68,26)}${MO(76,4)}`;
 const svg=k=>`<svg viewBox="0 -22 120 166" aria-hidden="true">${DR[k]()}</svg>`;
 
 const CH=[
@@ -309,17 +339,20 @@ const CH=[
  {n:'Bruno',full:'Bruno el Oso',k:'bear',c:'#2d9d78',bg:'#c9f2d6',m:1,p:.85,r:.9,hi:'Hola, soy Bruno el Oso. Conmigo aprendes los números.'},
  {n:'Coco',full:'Coco el Conejo',k:'rab',c:'#e08a00',bg:'#fff3b0',m:1,p:1.15,r:1.05,hi:'¡Hola! Soy Coco el Conejo. Yo te acompaño por todo el cole.'},
  {n:'Mina',full:'Mina la Gatita',k:'cat',c:'#d63384',bg:'#ffd1e6',m:0,p:1.25,r:.95,hi:'¡Miau! Soy Mina la Gatita. Conmigo aprendes valenciano.'},
- {n:'Rosi',full:'Rosi la Rana',k:'frog',c:'#3f9e3e',bg:'#d8f5c2',m:0,p:1.12,r:1.05,hi:'¡Croac! Soy Rosi la Rana. Conmigo aprendes matemáticas.'}
+ {n:'Rosi',full:'Rosi la Rana',k:'frog',c:'#3f9e3e',bg:'#d8f5c2',m:0,p:1.12,r:1.05,hi:'¡Croac! Soy Rosi la Rana. Conmigo aprendes matemáticas.'},
+ {n:'Lola',full:'Lola la Lechuza',k:'owl',c:'#8a5a2b',bg:'#f6e3c6',m:0,p:1.0,r:.9,hi:'¡Hola! Soy Lola la Lechuza. Conmigo aprendes a leer.'}
 ];
 const TL=[
  {i:0,t:'Letras',s:'Aprender, escribir y buscar',v:'letters'},
  {i:2,t:'Números',s:'Aprender, escribir y contar',v:'numbers'},
+ {i:6,t:'Leer',s:'Vocales, sílabas y palabras',v:'leer'},
  {i:5,t:'Matemáticas',s:'Sumar y restar',v:'mates'},
  {i:1,i2:4,t:'Idiomas',s:'Inglés y valenciano',v:'idiomas',bg:'#dcd6ff'}
 ];
 const HUB={
  letters:{t:'Letras',gi:0,say:'¿Qué hacemos con las letras? Aprender, escribir o buscar.',c:[{t:'Aprender',s:'Las letras y sus dibujos',sym:'Aa',v:'lgrid'},{t:'Escribir',s:'Con el dedo, paso a paso',sym:'✎',v:'trace',a:{t:'L',i:0}},{t:'¿Dónde está?',s:'Busca la letra',sym:'?',v:'find'}]},
  numbers:{t:'Números',gi:2,say:'¿Qué hacemos con los números? Aprender, escribir o contar.',c:[{t:'Aprender',s:'Del cero al diez',sym:'123',v:'ngrid'},{t:'Escribir',s:'Con el dedo, paso a paso',sym:'✎',v:'trace',a:{t:'N',i:1}},{t:'¡A contar!',s:'¿Cuántos hay?',sym:'●●●',v:'count'}]},
+ leer:{t:'Leer',gi:6,say:'¡Vamos a leer! ¿Qué quieres hacer?',c:[{t:'Vocales',s:'A, E, I, O, U',sym:'AEIOU',v:'vow'},{t:'Sílabas',s:'Juntar letras: ma, me, mi…',sym:'ma',v:'syl',a:{i:0}},{t:'Palabras',s:'Leer palabras cortas',sym:'oso',v:'words',a:{i:0}},{t:'¿Qué pone?',s:'Lee y busca el dibujo',sym:'¿?',v:'readq'}]},
  mates:{t:'Matemáticas',gi:5,say:'¿Sumamos o restamos?',c:[{t:'Sumar',s:'Juntar y contar',sym:'+',v:'sum'},{t:'Restar',s:'Quitar y contar',sym:'−',v:'rest'}]},
  idiomas:{t:'Idiomas',gi:3,say:'¿Qué idioma quieres aprender? Inglés o valenciano.',c:[{t:'Inglés',s:'English, con Pablo',ch:1,v:'lang',a:{l:'en'}},{t:'Valenciano',s:'Valencià, con Mina',ch:4,v:'lang',a:{l:'va'}}]}
 };
@@ -412,7 +445,7 @@ let state={v:'home',a:null},nav=0;
 const later=(fn,ms)=>{const n=nav;setTimeout(()=>{if(n===nav)fn()},ms)};
 const on=(sel,fn)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
 const V={};
-const UP={menu:'home',letters:'menu',numbers:'menu',mates:'menu',idiomas:'menu',lgrid:'letters',letter:'lgrid',ngrid:'numbers',number:'ngrid',find:'letters',count:'numbers',sum:'mates',rest:'mates',lang:'idiomas'};
+const UP={leer:'menu',vow:'leer',syl:'leer',words:'leer',readq:'leer',menu:'home',letters:'menu',numbers:'menu',mates:'menu',idiomas:'menu',lgrid:'letters',letter:'lgrid',ngrid:'numbers',number:'ngrid',find:'letters',count:'numbers',sum:'mates',rest:'mates',lang:'idiomas'};
 function go(v,a){nav++;hush();document.querySelectorAll('.runner,.rkfly,.puff,.stay').forEach(x=>x.remove());state={v,a:a===undefined?null:a};app.scrollTop=0;app.dataset.v=v;
  $('#back').style.visibility=v==='home'?'hidden':'visible';$('#home').style.visibility=(v==='home'||v==='menu')?'hidden':'visible';$('#guide').style.display=v==='home'?'none':'flex';V[v](a)}
 $('#home').onclick=()=>go('menu');
@@ -436,7 +469,7 @@ function renderCfg(){loadV();
  const basic=!voices.length||q(voices[0])<2;
  cfgp.innerHTML=`<div class="cfh"><h2>Ajustes</h2><button class="mini" id="cfx">Cerrar</button></div>
 <h3 id="sec-stars">Mis estrellas: ${total()} ★</h3>
-<div class="sb"><span>Letras aprendidas</span><b>${cnt(/^l/)} de 27</b><span>Letras escritas (mayúsculas y minúsculas)</span><b>${cnt(/^wL/)} de 54</b><span>Números aprendidos</span><b>${cnt(/^n\d/)} de 11</b><span>Números escritos</span><b>${cnt(/^wN/)} de 11</b><span>Inglés: palabras aprendidas</span><b>${cnt(/^xen:/)} de ${langTotal('en')}</b><span>Valenciano: palabras aprendidas</span><b>${cnt(/^xva:/)} de ${langTotal('va')}</b><span>Juegos, sumas y restas terminados</span><b>${+S._g||0}</b></div>
+<div class="sb"><span>Letras aprendidas</span><b>${cnt(/^l/)} de 27</b><span>Letras escritas (mayúsculas y minúsculas)</span><b>${cnt(/^wL/)} de 54</b><span>Números aprendidos</span><b>${cnt(/^n\d/)} de 11</b><span>Números escritos</span><b>${cnt(/^wN/)} de 11</b><span>Inglés: palabras aprendidas</span><b>${cnt(/^xen:/)} de ${langTotal('en')}</b><span>Valenciano: palabras aprendidas</span><b>${cnt(/^xva:/)} de ${langTotal('va')}</b><span>Leer: vocales, sílabas y palabras</span><b>${cnt(/^r[vsw]/)} de 58</b><span>Juegos, sumas y restas terminados</span><b>${+S._g||0}</b></div>
 <p class="small">Cada letra o número da una estrella la primera vez que se abre y otra la primera vez que se escribe bien. Cada juego terminado (5 aciertos) da una estrella más, siempre. Se guardan solo en este iPad.</p>
 <button class="mini danger" id="rst">Borrar estrellas</button>
 <h3>Voces</h3>
@@ -475,7 +508,7 @@ V.home=()=>{ttl('');
  $('#go').onclick=()=>go('menu');
 };
 const hub=k=>()=>{const H=HUB[k];ttl(H.t);
- app.innerHTML=`<section class="menu hub">${H.c.map((c,j)=>`<button class="tile" data-j="${j}" style="background:${c.ch!=null?CH[c.ch].bg:CH[H.gi].bg}">${c.ch!=null?`<div class="ch">${svg(CH[c.ch].k)}</div>`:`<span class="sym" style="color:${CH[H.gi].c}">${c.sym}</span>`}<div><b>${c.t}</b><span>${c.s}</span></div></button>`).join('')}</section>`;
+ app.innerHTML=`<section class="menu hub">${H.c.map((c,j)=>`<button class="tile" data-j="${j}" style="background:${c.ch!=null?CH[c.ch].bg:CH[H.gi].bg}">${c.ch!=null?`<div class="ch">${svg(CH[c.ch].k)}</div>`:`<span class="sym${c.sym.length>3?' sm':''}" style="color:${CH[H.gi].c}">${c.sym}</span>`}<div><b>${c.t}</b><span>${c.s}</span></div></button>`).join('')}</section>`;
  on('.tile',b=>{const c=H.c[+b.dataset.j];go(c.v,c.a)});say(H.gi,H.say)};
 Object.keys(HUB).forEach(k=>V[k]=hub(k));
 V.menu=()=>{ttl('¿Qué hacemos hoy?');
@@ -530,8 +563,8 @@ J:'M70 0 L70 70 A45 70 25 30 0 180',
 K:'M20 0 L20 100|M80 0 L20 55 L80 100',
 L:'M20 0 L20 100 L80 100',
 M:'M15 100 L15 0 L50 60 L85 0 L85 100',
-N:'M20 100 L20 0 L80 100 L80 0',
-'Ñ':'M20 100 L20 0 L80 100 L80 0|M25 -18 Q37 -30 50 -18 Q63 -6 75 -18',
+N:'M20 0 L20 100|M20 0 L80 100 L80 0',
+'Ñ':'M20 0 L20 100|M20 0 L80 100 L80 0|M25 -18 Q37 -30 50 -18 Q63 -6 75 -18',
 O:'A50 50 40 50 -90 -450',
 P:'M20 0 L20 100|M20 0 L52 0 A52 27 27 27 -90 90 L20 54',
 Q:'A50 50 40 50 -90 -450|M60 72 L90 108',
@@ -791,6 +824,60 @@ V.speak=a=>{const l=a.l,c=a.c,G=LANG[l],its=items(l,c);ttl('¡A hablar! · '+G.s
  };round();
 };
 
+const ARRR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',ARRL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---- aprender a leer (con Lola la Lechuza): vocales, sílabas, palabras y «¿Qué pone?» ---- */
+const RD={
+ vow:[['A','Abeja','🐝'],['E','Elefante','🐘'],['I','Isla','🏝️'],['O','Oso','🐻'],['U','Uvas','🍇']],
+ cons:[['M','eme'],['P','pe'],['L','ele'],['S','ese'],['T','te'],['N','ene'],['D','de']],
+ words:[['MA-MÁ','👩'],['PA-PÁ','👨'],['O-SO','🐻'],['PA-TO','🦆'],['SO-PA','🍲'],['LU-PA','🔍'],['MA-NO','✋'],['LU-NA','🌙'],['DE-DO','☝️'],['SA-PO','🐸'],['MO-NO','🐒'],['MO-TO','🏍️'],['DA-DO','🎲'],['TO-MA-TE','🍅'],['PE-LO-TA','⚽'],['PA-TA-TA','🥔'],['PE-PI-NO','🥒'],['MA-LE-TA','🧳']]
+};
+const VC=['#ff5a5f','#ff9f1c','#2ec4b6','#3a86ff','#8338ec'];
+const wSyl=w=>w.split('-'),wWord=w=>cap(w.replace(/-/g,'').toLowerCase());
+const sylBlocks=(w,cls='')=>`<div class="syls ${cls}">${wSyl(w).map((s,i)=>`<button class="sy" data-i="${i}" style="--c:${VC[i%5]}">${s}</button>`).join('')}</div>`;
+async function readWord(w,gi=6){const n0=nav,bs=[...app.querySelectorAll('.syls .sy')];
+ for(let i=0;i<bs.length;i++){bs.forEach(b=>b.classList.remove('hi'));bs[i].classList.add('hi');await say(gi,wSyl(w)[i].toLowerCase()+'.');if(n0!==nav)return false;await new Promise(r=>setTimeout(r,150))}
+ bs.forEach(b=>b.classList.add('hi'));await say(gi,wWord(w)+'.');bs.forEach(b=>b.classList.remove('hi'));return n0===nav}
+V.vow=()=>{ttl('Las vocales');
+ app.innerHTML=`<section class="vows">${RD.vow.map(([v,w,e],i)=>`<button class="vw" data-i="${i}" style="--c:${VC[i]}"><span class="vl">${v}<i>${v.toLowerCase()}</i></span><span class="ve">${e}</span><b><em>${w[0]}</em>${w.slice(1).toLowerCase()}</b></button>`).join('')}</section>`;
+ on('.vw',b=>{const [v,w]=RD.vow[+b.dataset.i];b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');star('rv'+v);say(6,[[`${v}.`,'es'],[`${v} de ${w.toLowerCase()}.`,'es']])});
+ say(6,'Estas son las vocales. Toca una para oírla.');
+};
+V.syl=a=>{const i=((+((a&&a.i)||0))%RD.cons.length+RD.cons.length)%RD.cons.length,[C,nm]=RD.cons[i];state.a={i};ttl('Las sílabas');
+ const sy=RD.vow.map(([v])=>(C+v));
+ app.innerHTML=`<section class="sylv"><div class="strip">${RD.cons.map(([c],j)=>`<button data-j="${j}" style="background:${j===i?'#2a1f3d':PAL[j%8]}">${c}</button>`).join('')}</div>
+<div class="fc build"><div class="bl"><span class="bc">${C}</span><span class="plus">+</span><div class="bv">${RD.vow.map(([v],j)=>`<button class="vbtn" data-j="${j}" style="--c:${VC[j]}">${v}</button>`).join('')}</div></div><div class="res" id="res" aria-live="polite">?</div></div>
+<div class="row sylrow">${sy.map((s,j)=>`<button class="sch" data-j="${j}" style="--c:${VC[j]}">${s.toLowerCase()}</button>`).join('')}</div>
+<div class="row"><button class="btn arw" id="pv" aria-label="Anterior">${ARRL}</button><button class="btn arw nxt" id="nx" aria-label="Siguiente">${ARRR}</button></div></section>`;
+ on('.strip button',b=>go('syl',{i:+b.dataset.j}));
+ const build=j=>{const r=$('#res');r.innerHTML=`<span class="rc">${C}</span><span class="rv" style="color:${VC[j]}">${RD.vow[j][0]}</span>`;r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');star('rs'+C+RD.vow[j][0]);
+  say(6,[[`${cap(nm)} con ${RD.vow[j][0].toLowerCase()}:`,'es'],[`${sy[j].toLowerCase()}.`,'es']])};
+ on('.vbtn',b=>build(+b.dataset.j));on('.sch',b=>say(6,sy[+b.dataset.j].toLowerCase()+'.'));
+ $('#pv').onclick=()=>go('syl',{i:i-1});$('#nx').onclick=()=>go('syl',{i:i+1});
+ say(6,`Esta es la ${nm}. Júntala con una vocal.`);
+};
+V.words=a=>{const n=RD.words.length,i=((+((a&&a.i)||0))%n+n)%n,[w,e]=RD.words[i];state.a={i};ttl('Palabras');
+ app.innerHTML=`<section class="wordv"><div class="fc rw">${sylBlocks(w)}<button class="pic2" id="pic" aria-label="Dibujo escondido"><span class="q">?</span><span class="e2">${e}</span></button></div>
+<div class="row"><button class="btn arw" id="pv" aria-label="Anterior">${ARRL}</button><button class="btn c big2" id="rd" style="--c:#2bb24c">Leer</button><button class="btn arw nxt" id="nx" aria-label="Siguiente">${ARRR}</button></div><p class="fn">${i+1} de ${n}</p></section>`;
+ const reveal=()=>{$('#pic').classList.add('show');star('rw'+w)};
+ on('.sy',b=>say(6,wSyl(w)[+b.dataset.i].toLowerCase()+'.'));
+ $('#rd').onclick=async()=>{if(await readWord(w)){reveal();party()}};
+ $('#pic').onclick=()=>{if($('#pic').classList.contains('show'))say(6,wWord(w)+'.')};
+ $('#pv').onclick=()=>go('words',{i:i-1});$('#nx').onclick=()=>go('words',{i:i+1});
+ say(6,'¿Leemos juntos? Toca Leer.');
+};
+V.readq=()=>{ttl('¿Qué pone?');let r=0,last=-1;
+ const round=()=>{if(r>=5)return end(6,'readq');let lock=false,t;
+  do{t=rnd(RD.words.length)}while(t===last);last=t;const [w]=RD.words[t];
+  const o=[t];while(o.length<3){const x=rnd(RD.words.length);if(!o.includes(x)&&RD.words[x][1]!==RD.words[t][1])o.push(x)}shuffle(o);
+  app.innerHTML=`<section class="gwrap"><div class="game"><div class="fc rq">${sylBlocks(w,'one')}</div><div class="opts three">${o.map((x,j)=>`<button class="opt" data-x="${x}" style="background:${PAL[(x+j)%8]}" aria-label="Dibujo">${RD.words[x][1]}</button>`).join('')}</div><div class="row"><button class="btn again" id="rp">Ayuda</button></div></div>${rocket(r)}</section>`;
+  say(6,'¿Qué pone aquí? Busca el dibujo.');
+  $('#rp').onclick=()=>readWord(w);on('.sy',b=>say(6,wSyl(w)[+b.dataset.i].toLowerCase()+'.'));
+  on('.opt',b=>{if(lock)return;const x=+b.dataset.x;
+   if(x===t){lock=true;r++;win(b,r,6,[[praise(),'es'],[`Pone ${wWord(w).toLowerCase()}.`,'es']],round)}
+   else{shake(b);say(6,'Mira bien las letras. ¡Prueba otra vez!')}});
+ };round();
+};
+
 /* ---- juegos ---- */
 function end(gi,v,a){S._g=(+S._g||0)+1;save();count();party();
  app.innerHTML=`<section class="end"><div class="ch">${svg(CH[gi].k)}</div><h2>¡Enhorabuena!<br>¡Lo has conseguido!</h2><p class="note">Has ganado una estrella ★</p><div class="row"><button class="big" id="ag">¡Otra vez!</button><button class="btn backb" id="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H7M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menú</span></button></div></section>`;
@@ -873,7 +960,7 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  CH.forEach((c,i)=>add(i,c.hi));
  add(3,'¡Hola! Soy Coco. ¿Qué quieres aprender hoy?');Object.values(HUB).forEach(H=>add(H.gi,H.say));
  add(0,'Toca una letra para conocerla y escribirla.');add(2,'Toca un número para contarlo y escribirlo.');add(0,'Así hablo ahora.');
- [0,1,2,3,5].forEach(g=>{PRAISE.forEach(p=>add(g,p));add(g,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');add(g,'¡Tres, dos, uno! ¡Despegue!')});
+ [0,1,2,3,5,6].forEach(g=>{PRAISE.forEach(p=>add(g,p));add(g,'¡Enhorabuena! ¡Lo has conseguido! Has ganado una estrella. ¿Probamos otra vez?');add(g,'¡Tres, dos, uno! ¡Despegue!')});
  L.forEach((x,i)=>{add(0,`La ${like(i)}.`);add(0,`La ${x[2]}.`);add(0,x[3]);
   add(0,`¿Dónde está la ${x[2]}?`);add(0,`Esa es la ${x[2]}. ¡Prueba otra vez!`);
   ['',' pequeña'].forEach(p=>{add(0,`Escribe la ${x[2]}${p}.`);add(0,`¡Has escrito la ${x[2]}${p}!`)});
@@ -886,6 +973,10 @@ window.__phr=()=>{const o=[],add=(i,t,l='es')=>o.push([i,l,t]),num=n=>N[n][1];
  for(let a=1;a<=5;a++)for(let b=1;b<=5;b++){add(5,`¿Cuánto es ${num(a)} más ${num(b)}? Cuenta todos los dibujos juntos.`);add(5,`${cap(num(a))} más ${num(b)} son ${num(a+b)}.`)}
  add(5,'¡Casi! Toca cada dibujo y cuéntalos todos.');
  for(let a=2;a<=10;a++)for(let b=1;b<=Math.min(a-1,5);b++){const r=a-b;add(5,`Había ${num(a)}. Quitamos ${num(b)}. ¿Cuántos quedan? Cuenta los que no están tachados.`);add(5,`${cap(num(a))} menos ${num(b)} ${r===1?'es':'son'} ${num(r)}.`)}
+ add(6,'Estas son las vocales. Toca una para oírla.');add(6,'¿Leemos juntos? Toca Leer.');add(6,'¿Qué pone aquí? Busca el dibujo.');add(6,'Mira bien las letras. ¡Prueba otra vez!');
+ RD.vow.forEach(([v,w])=>{add(6,`${v}.`);add(6,`${v} de ${w.toLowerCase()}.`)});
+ RD.cons.forEach(([c,nm])=>{add(6,`Esta es la ${nm}. Júntala con una vocal.`);RD.vow.forEach(([v])=>{add(6,`${cap(nm)} con ${v.toLowerCase()}:`);add(6,`${(c+v).toLowerCase()}.`)})});
+ RD.words.forEach(([w])=>{wSyl(w).forEach(x=>add(6,x.toLowerCase()+'.'));add(6,wWord(w)+'.');add(6,`Pone ${wWord(w).toLowerCase()}.`)});
  add(5,'¡Casi! Cuenta los que quedan.');add(5,'¿Cuántos quedan? Cuéntalos.');add(5,'Toca uno para quitarlo.');
  for(let k=2;k<=10;k++)add(5,`Hay ${num(k)}.`);for(let a=2;a<=10;a++)for(let b=1;b<=Math.min(a-1,5);b++)add(5,`La operación es ${num(a)} menos ${num(b)}.`);for(let k=2;k<=5;k++)add(5,`Toca ${num(k)} para quitarlos.`);
  [1,2,4,5].forEach(g=>{add(g,'Necesito permiso para usar el micrófono.');add(g,'No te he oído. Toca el micrófono y habla.')});
